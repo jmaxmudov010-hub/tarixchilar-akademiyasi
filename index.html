@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarixchilar Akademiyasi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f8;color:#17243d;font-family:Arial,sans-serif}
+header{background:#101d38;color:white;padding:32px 22px;border-radius:0 0 25px 25px}
+.logo{color:#e5bd69;letter-spacing:3px;font-size:12px}
+h1{font-size:29px;line-height:1.3}
+header p{color:#ccd4e2}
+main{max-width:600px;margin:auto;padding:22px}
+.welcome{font-size:21px;font-weight:bold}
+.muted{color:#778398;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
+.card{background:white;padding:20px 14px;border-radius:16px;border:1px solid #e5e9ef;cursor:pointer}
+.card span{font-size:28px}
+.card h3{font-size:15px;margin-bottom:5px}
+.card p{font-size:12px;color:#778398}
+.panel{background:white;padding:18px;border-radius:16px;margin-top:20px}
+button{background:#142746;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold}
+.option{display:block;width:100%;text-align:left;margin:10px 0;background:#eef1f6;color:#17243d}
+#quiz{display:none}
+#answers button.chosen{background:#dce8f9}
+#feedback{font-weight:bold;margin:12px 0}
+footer{text-align:center;color:#8992a2;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TARIX • BILIM • TARAQQIYOT</div>
+<h1>TARIXCHILAR<br><span style="color:#e5bd69">AKADEMIYASI</span></h1>
+<p>Bilim sari yangi bosqich!</p>
+</header>
+<main>
+<div class="welcome">Xush kelibsiz!</div>
+<p class="muted">Tarix bilimlaringizni sinab ko‘ring.</p>
+
+<div class="grid">
+<div class="card" onclick="start(0)">
+<span>🇺🇿</span><h3>O‘zbekiston tarixi</h3>
+<p>Tarixiy bilimlar</p></div>
+<div class="card" onclick="start(1)">
+<span>🌍</span><h3>Jahon tarixi</h3>
+<p>Jahon tarixi testlari</p></div>
+<div class="card" onclick="start(2)">
+<span>📝</span><h3>Milliy sertifikat</h3>
+<p>Imtihon sinovi</p></div>
+<div class="card" onclick="alert('Reyting tez orada ishga tushadi!')">
+<span>🏆</span><h3>Reyting</h3>
+<p>Bilimdonlar</p></div>
+</div>
+
+<div class="panel">
+<h3>Namunaviy test</h3>
+<p class="muted">Tarixdan bilimingizni tekshiring.</p>
+<button onclick="start(0)">Testni boshlash →</button>
+</div>
+
+<div id="quiz" class="panel">
+<p class="muted" id="number"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button id="next" onclick="next()" disabled>Keyingi savol →</button>
+</div>
+</main>
+<footer>© 2026 Tarixchilar Akademiyasi</footer>
+
+<script>
+const tests=[
+[
+{q:"Amir Temur qachon tug‘ilgan?",a:["1336-yil","1340-yil","1326-yil","1350-yil"],c:0},
+{q:"Jaloliddin Manguberdi qaysi davlat hukmdori?",a:["Somoniylar","Xorazmshohlar","Qoraxoniylar","Saljuqiylar"],c:1},
+{q:"Samarqand qaysi davlatning poytaxti bo‘lgan?",a:["Temuriylar","Rim","Vizantiya","Misr"],c:0}
+],
+[
+{q:"G‘arbiy Rim imperiyasi qachon qulagan?",a:["395-yil","476-yil","1453-yil","410-yil"],c:1},
+{q:"Buyuk geografik kashfiyotlar davri qaysi asrda boshlandi?",a:["XII asr","XIII asr","XV asr","XVIII asr"],c:2},
+{q:"Konstantinopol qachon egallangan?",a:["1204-yil","1453-yil","1492-yil","1517-yil"],c:1}
+],
+[
+{q:"Amir Temur qachon tug‘ilgan?",a:["1336-yil","1340-yil","1326-yil","1350-yil"],c:0},
+{q:"G‘arbiy Rim qachon qulagan?",a:["395-yil","476-yil","1453-yil","410-yil"],c:1},
+{q:"Jaloliddin Manguberdi qaysi davlat hukmdori?",a:["Somoniylar","Xorazmshohlar","Qoraxoniylar","Saljuqiylar"],c:1}
+]
+];
+let data=[],i=0,score=0,chosen=-1;
+function start(type){
+data=tests[type];i=0;score=0;
+document.getElementById("quiz").style.display="block";
+document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+show();
+}
+function show(){
+chosen=-1;
+let q=data[i];
+document.getElementById("number").innerText="Savol "+(i+1)+" / "+data.length;
+document.getElementById("question").innerText=q.q;
+document.getElementById("feedback").innerText="";
+document.getElementById("next").disabled=true;
+document.getElementById("next").innerText=i===data.length-1?"Natijani ko‘rish":"Keyingi savol →";
+let box=document.getElementById("answers");
+box.innerHTML="";
+q.a.forEach((answer,n)=>{
+let b=document.createElement("button");
+b.className="option";
+b.innerText=String.fromCharCode(65+n)+". "+answer;
+b.onclick=()=>{
+if(chosen!==-1)return;
+chosen=n;
+b.classList.add("chosen");
+if(n===q.c){score++;document.getElementById("feedback").innerText="To‘g‘ri javob!";}else{
+document.getElementById("feedback").innerText="Noto‘g‘ri. To‘g‘ri javob: "+q.a[q.c];
+}
+document.getElementById("next").disabled=false;
+};
+box.appendChild(b);
+});
+}
+function next(){
+if(chosen===-1)return;
+if(i<data.length-1){i++;show();return;}
+document.getElementById("number").innerText="Test yakunlandi";
+document.getElementById("question").innerText="Natijangiz: "+score+" / "+data.length;
+document.getElementById("answers").innerHTML="";
+document.getElementById("feedback").innerText="Barakalla! Bilim olishda davom eting.";
+document.getElementById("next").style.display="none";
+}
+</script>
+</body>
+</html>
