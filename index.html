@@ -1,135 +1,68 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2d">
 <title>Tarixchilar Akademiyasi</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f2f4f8;color:#17243d;font-family:Arial,sans-serif}
-header{background:#101d38;color:white;padding:32px 22px;border-radius:0 0 25px 25px}
-.logo{color:#e5bd69;letter-spacing:3px;font-size:12px}
-h1{font-size:29px;line-height:1.3}
-header p{color:#ccd4e2}
-main{max-width:600px;margin:auto;padding:22px}
-.welcome{font-size:21px;font-weight:bold}
-.muted{color:#778398;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
-.card{background:white;padding:20px 14px;border-radius:16px;border:1px solid #e5e9ef;cursor:pointer}
-.card span{font-size:28px}
-.card h3{font-size:15px;margin-bottom:5px}
-.card p{font-size:12px;color:#778398}
-.panel{background:white;padding:18px;border-radius:16px;margin-top:20px}
-button{background:#142746;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold}
-.option{display:block;width:100%;text-align:left;margin:10px 0;background:#eef1f6;color:#17243d}
-#quiz{display:none}
-#answers button.chosen{background:#dce8f9}
-#feedback{font-weight:bold;margin:12px 0}
-footer{text-align:center;color:#8992a2;padding:30px;font-size:12px}
+:root{--navy:#101a2d;--navy2:#172641;--gold:#d7b56d;--cream:#f4f0e7;--ink:#172238;--muted:#aeb8c8;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f1e9;color:var(--ink);font-family:Inter,Arial,sans-serif}button{font:inherit;cursor:pointer}.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1160px)/2));background:#0c1526;color:#fff;border-bottom:1px solid rgba(215,181,109,.25)}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:1.5px;font-size:13px}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:22px}.nav{display:flex;gap:25px;align-items:center}.nav a{color:#d8deea;text-decoration:none;font-size:13px}.nav a:hover{color:var(--gold)}.nav-cta,.primary{background:var(--gold);color:#172238;border:0;border-radius:6px;padding:12px 18px;font-weight:800}.hero{position:relative;min-height:590px;background:linear-gradient(90deg,rgba(8,15,27,.94) 0%,rgba(8,15,27,.78) 48%,rgba(8,15,27,.2) 100%),url('https://commons.wikimedia.org/wiki/Special:FilePath/The_Registan.jpg?width=1800') center/cover no-repeat;color:white;display:flex;align-items:center}.hero:after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(transparent,#101a2d)}.hero-inner{width:min(1160px,calc(100% - 44px));margin:auto;position:relative;z-index:1;padding:65px 0 95px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,76px);line-height:1.02;max-width:700px;margin:20px 0}.hero h1 span{color:var(--gold);font-style:italic}.hero p{color:#d2d8e2;line-height:1.8;max-width:520px;font-size:16px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.secondary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4);color:white;border-radius:6px;padding:12px 18px;font-weight:700}.hero-note{margin-top:42px;color:#d7dce5;font-size:11px;letter-spacing:2px;text-transform:uppercase}.hero-note b{color:var(--gold);font-size:18px;margin-right:8px}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.section{padding:76px 0}.section.dark{background:var(--navy);color:white}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a17e3e;font-weight:800}.section h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,43px);font-weight:500;margin:9px 0 0}.section.dark h2{color:#fff}.section-desc{color:#748095;font-size:13px;max-width:390px;line-height:1.7}.section.dark .section-desc{color:#aab4c4}.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.course{position:relative;min-height:330px;border-radius:10px;overflow:hidden;background:#24334b;color:#fff;isolation:isolate;cursor:pointer}.course:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,13,24,.95),rgba(7,13,24,.05) 78%);z-index:-1}.course img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}.course:hover img{transform:scale(1.06)}.course-content{position:absolute;left:23px;right:23px;bottom:24px}.course-tag{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}.course h3{font:26px Georgia,serif;margin:10px 0}.course p{font-size:12px;color:#d1d7e0;margin:0 0 16px}.course .arrow{color:var(--gold);font-size:13px;font-weight:800}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}.feature{border:1px solid var(--line);border-radius:8px;padding:22px;background:rgba(255,255,255,.035)}.feature .icon{font-size:25px}.feature h3{font:20px Georgia,serif;margin:15px 0 8px}.feature p{font-size:12px;line-height:1.7;color:#aeb8c8;margin:0}.quote{background:#e9e2d4;padding:54px 0}.quote-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.quote blockquote{font:italic clamp(22px,3vw,34px)/1.35 Georgia,serif;max-width:760px;margin:0;color:#27334a}.quote small{color:#8a6a32;letter-spacing:2px;font-size:10px;text-transform:uppercase;white-space:nowrap}.quiz-area{display:none;background:#fff;border:1px solid #e5e0d5;border-radius:10px;padding:24px;margin-top:25px;box-shadow:0 15px 40px rgba(20,30,50,.08)}.quiz-area h3{font:25px Georgia,serif}.quiz-meta{font-size:11px;color:#8c7955;letter-spacing:1px;text-transform:uppercase}.option{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;border:1px solid #e5e7eb;background:#f8f7f3;color:#243047;border-radius:7px}.option.chosen{border-color:#b28d4c;background:#f4ead5}.feedback{min-height:22px;font-weight:700;color:#52613d}.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}.quiz-actions button:disabled{opacity:.45;cursor:not-allowed}.footer{background:#0a1220;color:#aab4c4;padding:34px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer strong{color:var(--gold);letter-spacing:2px;font-size:11px}.credits{font-size:10px;line-height:1.8;color:#7f8a9d;max-width:700px}.credits a{color:#c6a96c}.mobile-menu{display:none}
+@media(max-width:760px){.topbar{height:62px}.nav a:not(.nav-cta){display:none}.nav{gap:0}.hero{min-height:560px;background-position:58% center}.hero-inner{padding-top:55px}.hero h1{font-size:47px}.section{padding:55px 0}.section-head{display:block}.section-desc{margin-top:12px}.courses{grid-template-columns:1fr}.course{min-height:270px}.features{grid-template-columns:1fr 1fr}.quote-inner{display:block}.quote small{display:block;margin-top:20px}.footer-inner{display:block}.credits{margin-top:14px}}
+@media(max-width:390px){.features{grid-template-columns:1fr}.hero h1{font-size:40px}.brand{font-size:11px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">TARIX • BILIM • TARAQQIYOT</div>
-<h1>TARIXCHILAR<br><span style="color:#e5bd69">AKADEMIYASI</span></h1>
-<p>Bilim sari yangi bosqich!</p>
+<nav class="topbar">
+  <div class="brand"><div class="brand-mark">T</div><div>TARIXCHILAR<br>AKADEMIYASI</div></div>
+  <div class="nav"><a href="#kurslar">Yo‘nalishlar</a><a href="#imkoniyatlar">Imkoniyatlar</a><a href="#test">Sinov testi</a><button class="nav-cta" onclick="document.getElementById('kurslar').scrollIntoView({behavior:'smooth'})">Boshlash ↗</button></div>
+</nav>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Tarix • Bilim • Taraqqiyot</div>
+    <h1>O‘tmishni anglang.<br><span>Kelajakni yarating.</span></h1>
+    <p>Tarixni shunchaki yodlamang — voqealar mohiyatini tushuning, bilimlaringizni sinang va o‘z natijangizni yangi bosqichga olib chiqing.</p>
+    <div class="hero-actions"><button class="primary" onclick="document.getElementById('kurslar').scrollIntoView({behavior:'smooth'})">Akademiyaga kirish →</button><button class="secondary" onclick="start(0)">Namunaviy testni ko‘rish</button></div>
+    <div class="hero-note"><b>✦</b> Har bir sana ortida bir tarix, har bir tarix ortida bir saboq bor</div>
+  </div>
 </header>
-<main>
-<div class="welcome">Xush kelibsiz!</div>
-<p class="muted">Tarix bilimlaringizni sinab ko‘ring.</p>
-
-<div class="grid">
-<div class="card" onclick="start(0)">
-<span>🇺🇿</span><h3>O‘zbekiston tarixi</h3>
-<p>Tarixiy bilimlar</p></div>
-<div class="card" onclick="start(1)">
-<span>🌍</span><h3>Jahon tarixi</h3>
-<p>Jahon tarixi testlari</p></div>
-<div class="card" onclick="start(2)">
-<span>📝</span><h3>Milliy sertifikat</h3>
-<p>Imtihon sinovi</p></div>
-<div class="card" onclick="alert('Reyting tez orada ishga tushadi!')">
-<span>🏆</span><h3>Reyting</h3>
-<p>Bilimdonlar</p></div>
-</div>
-
-<div class="panel">
-<h3>Namunaviy test</h3>
-<p class="muted">Tarixdan bilimingizni tekshiring.</p>
-<button onclick="start(0)">Testni boshlash →</button>
-</div>
-
-<div id="quiz" class="panel">
-<p class="muted" id="number"></p>
-<h3 id="question"></h3>
-<div id="answers"></div>
-<p id="feedback"></p>
-<button id="next" onclick="next()" disabled>Keyingi savol →</button>
-</div>
-</main>
-<footer>© 2026 Tarixchilar Akademiyasi</footer>
-
+<section class="section" id="kurslar">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">Bilim yo‘nalishlari</div><h2>O‘rganish safarini boshlang</h2></div><p class="section-desc">O‘zingizga kerakli yo‘nalishni tanlang. Har bir bo‘lim tarixiy bilim, mantiqiy fikrlash va mustaqil tahlilni rivojlantirishga xizmat qiladi.</p></div>
+    <div class="courses">
+      <article class="course" onclick="start(0)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Amir_Teymur_portrait._Mir_Mohsun_Nevvab.jpg?width=900" alt="Amir Temur tarixiy portreti"><div class="course-content"><div class="course-tag">01 • Movarounnahr</div><h3>O‘zbekiston tarixi</h3><p>Qadimgi davrlardan mustaqillikkacha</p><span class="arrow">Yo‘nalishni ochish →</span></div></article>
+      <article class="course" onclick="start(1)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_Rome_.jpg?width=900" alt="Rim Kolizeyi"><div class="course-content"><div class="course-tag">02 • Jahon sivilizatsiyalari</div><h3>Jahon tarixi</h3><p>Qadimgi dunyo va buyuk sivilizatsiyalar</p><span class="arrow">Yo‘nalishni ochish →</span></div></article>
+      <article class="course" onclick="start(2)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Illuminated_manuscript.jpg?width=900" alt="O‘rta asr bezakli qo‘lyozmasi"><div class="course-content"><div class="course-tag">03 • Imtihon tayyorgarligi</div><h3>Milliy sertifikat</h3><p>Bilimingizni imtihon formatida sinang</p><span class="arrow">Sinovga o‘tish →</span></div></article>
+    </div>
+  </div>
+</section>
+<section class="section dark" id="imkoniyatlar">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">Akademiya imkoniyatlari</div><h2>Bilimni natijaga aylantiring</h2></div><p class="section-desc">Platforma bosqichma-bosqich kengayadi. Hozirgi versiyada namunaviy test ishlaydi; onlayn baza, reyting va administrator vositalari keyingi bosqichlarda ulanadi.</p></div>
+    <div class="features">
+      <div class="feature"><div class="icon">📜</div><h3>Mavzuli testlar</h3><p>Tarixiy mavzular bo‘yicha bilimni mustahkamlash.</p></div>
+      <div class="feature"><div class="icon">🏛️</div><h3>Tarixiy tafakkur</h3><p>Voqealar, sabablar va oqibatlarni tahlil qilish.</p></div>
+      <div class="feature"><div class="icon">🏆</div><h3>Bilimlar reytingi</h3><p>Natijalarni jamlash va o‘sishni kuzatish imkoniyati — keyingi bosqichda.</p></div>
+      <div class="feature"><div class="icon">✒️</div><h3>Yozma savollar</h3><p>Tarixiy tushunchalarni o‘z so‘zingiz bilan izohlash — rejalashtirilgan imkoniyat.</p></div>
+    </div>
+  </div>
+</section>
+<section class="quote"><div class="wrap quote-inner"><blockquote>“Tarix — xalqning xotirasi. Xotirasini yo‘qotgan xalq kelajagini ham yo‘qotadi.”</blockquote><small>Akademiya tamoyili</small></div></section>
+<section class="section" id="test"><div class="wrap"><div class="section-head"><div><div class="kicker">Bilimingizni tekshiring</div><h2>Namunaviy sinov</h2></div><p class="section-desc">Quyidagi savollar hozircha namuna sifatida sayt ichida joylashtirilgan. Ular hali Supabase bazasidan olinmaydi.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary" onclick="start(0)">O‘zbekiston tarixi</button><button class="secondary" style="background:#fff;color:#172238;border-color:#d8d1c3" onclick="start(1)">Jahon tarixi</button><button class="secondary" style="background:#fff;color:#172238;border-color:#d8d1c3" onclick="start(2)">Milliy sertifikat</button></div>
+  <div id="quiz" class="quiz-area"><div class="quiz-meta" id="number"></div><h3 id="question"></h3><div id="answers"></div><p class="feedback" id="feedback"></p><div class="quiz-actions"><span class="muted" id="scoreline"></span><button class="primary" id="next" onclick="next()" disabled>Keyingi savol →</button></div></div>
+</div></section>
+<footer class="footer"><div class="wrap footer-inner"><div><strong>TARIXCHILAR AKADEMIYASI</strong><div style="font:20px Georgia,serif;color:#fff;margin-top:8px">Bilim sari yangi bosqich.</div></div><div class="credits">Tarixiy tasvirlar: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:The_Registan.jpg" target="_blank" rel="noopener">Registon</a>, <a href="https://commons.wikimedia.org/wiki/File:Amir_Teymur_portrait._Mir_Mohsun_Nevvab.jpg" target="_blank" rel="noopener">Amir Temur portreti</a>, <a href="https://commons.wikimedia.org/wiki/File:Colosseum_Rome_.jpg" target="_blank" rel="noopener">Kolizey</a>, <a href="https://commons.wikimedia.org/wiki/File:Illuminated_manuscript.jpg" target="_blank" rel="noopener">qo‘lyozma</a>. Mualliflik va litsenziya ma’lumotlari manba sahifalarida.</div><div style="font-size:11px;margin-top:15px">© 2026 Tarixchilar Akademiyasi</div></div></footer>
 <script>
 const tests=[
-[
-{q:"Amir Temur qachon tug‘ilgan?",a:["1336-yil","1340-yil","1326-yil","1350-yil"],c:0},
-{q:"Jaloliddin Manguberdi qaysi davlat hukmdori?",a:["Somoniylar","Xorazmshohlar","Qoraxoniylar","Saljuqiylar"],c:1},
-{q:"Samarqand qaysi davlatning poytaxti bo‘lgan?",a:["Temuriylar","Rim","Vizantiya","Misr"],c:0}
-],
-[
-{q:"G‘arbiy Rim imperiyasi qachon qulagan?",a:["395-yil","476-yil","1453-yil","410-yil"],c:1},
-{q:"Buyuk geografik kashfiyotlar davri qaysi asrda boshlandi?",a:["XII asr","XIII asr","XV asr","XVIII asr"],c:2},
-{q:"Konstantinopol qachon egallangan?",a:["1204-yil","1453-yil","1492-yil","1517-yil"],c:1}
-],
-[
-{q:"Amir Temur qachon tug‘ilgan?",a:["1336-yil","1340-yil","1326-yil","1350-yil"],c:0},
-{q:"G‘arbiy Rim qachon qulagan?",a:["395-yil","476-yil","1453-yil","410-yil"],c:1},
-{q:"Jaloliddin Manguberdi qaysi davlat hukmdori?",a:["Somoniylar","Xorazmshohlar","Qoraxoniylar","Saljuqiylar"],c:1}
-]
+[{q:"Amir Temur qachon tug‘ilgan?",a:["1336-yil","1340-yil","1326-yil","1350-yil"],c:0},{q:"Jaloliddin Manguberdi qaysi davlat hukmdori?",a:["Somoniylar","Xorazmshohlar","Qoraxoniylar","Saljuqiylar"],c:1},{q:"Samarqand qaysi davlatning poytaxti bo‘lgan?",a:["Temuriylar","Rim","Vizantiya","Misr"],c:0}],
+[{q:"G‘arbiy Rim imperiyasi qachon qulagan?",a:["395-yil","476-yil","1453-yil","410-yil"],c:1},{q:"Buyuk geografik kashfiyotlar davri qaysi asrda boshlandi?",a:["XII asr","XIII asr","XV asr","XVIII asr"],c:2},{q:"Konstantinopol qachon egallangan?",a:["1204-yil","1453-yil","1492-yil","1517-yil"],c:1}],
+[{q:"Amir Temur qachon tug‘ilgan?",a:["1336-yil","1340-yil","1326-yil","1350-yil"],c:0},{q:"G‘arbiy Rim qachon qulagan?",a:["395-yil","476-yil","1453-yil","410-yil"],c:1},{q:"Jaloliddin Manguberdi qaysi davlat hukmdori?",a:["Somoniylar","Xorazmshohlar","Qoraxoniylar","Saljuqiylar"],c:1}]
 ];
 let data=[],i=0,score=0,chosen=-1;
-function start(type){
-data=tests[type];i=0;score=0;
-document.getElementById("quiz").style.display="block";
-document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
-show();
-}
-function show(){
-chosen=-1;
-let q=data[i];
-document.getElementById("number").innerText="Savol "+(i+1)+" / "+data.length;
-document.getElementById("question").innerText=q.q;
-document.getElementById("feedback").innerText="";
-document.getElementById("next").disabled=true;
-document.getElementById("next").innerText=i===data.length-1?"Natijani ko‘rish":"Keyingi savol →";
-let box=document.getElementById("answers");
-box.innerHTML="";
-q.a.forEach((answer,n)=>{
-let b=document.createElement("button");
-b.className="option";
-b.innerText=String.fromCharCode(65+n)+". "+answer;
-b.onclick=()=>{
-if(chosen!==-1)return;
-chosen=n;
-b.classList.add("chosen");
-if(n===q.c){score++;document.getElementById("feedback").innerText="To‘g‘ri javob!";}else{
-document.getElementById("feedback").innerText="Noto‘g‘ri. To‘g‘ri javob: "+q.a[q.c];
-}
-document.getElementById("next").disabled=false;
-};
-box.appendChild(b);
-});
-}
-function next(){
-if(chosen===-1)return;
-if(i<data.length-1){i++;show();return;}
-document.getElementById("number").innerText="Test yakunlandi";
-document.getElementById("question").innerText="Natijangiz: "+score+" / "+data.length;
-document.getElementById("answers").innerHTML="";
-document.getElementById("feedback").innerText="Barakalla! Bilim olishda davom eting.";
-document.getElementById("next").style.display="none";
-}
+function start(type){data=tests[type];i=0;score=0;document.getElementById('quiz').style.display='block';document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('next').style.display='inline-block';show()}
+function show(){chosen=-1;let q=data[i];document.getElementById('number').innerText='SAVOL '+(i+1)+' / '+data.length;document.getElementById('question').innerText=q.q;document.getElementById('feedback').innerText='';document.getElementById('scoreline').innerText='To‘g‘ri javoblar: '+score;let nextBtn=document.getElementById('next');nextBtn.disabled=true;nextBtn.innerText=i===data.length-1?'Natijani ko‘rish':'Keyingi savol →';let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((answer,n)=>{let b=document.createElement('button');b.className='option';b.innerText=String.fromCharCode(65+n)+'. '+answer;b.onclick=()=>{if(chosen!==-1)return;chosen=n;b.classList.add('chosen');if(n===q.c){score++;document.getElementById('feedback').innerText='To‘g‘ri javob!';}else{document.getElementById('feedback').innerText='To‘g‘ri javob: '+q.a[q.c];}document.getElementById('scoreline').innerText='To‘g‘ri javoblar: '+score;nextBtn.disabled=false;};box.appendChild(b)})}
+function next(){if(chosen===-1)return;if(i<data.length-1){i++;show();return}document.getElementById('number').innerText='SINOV YAKUNLANDI';document.getElementById('question').innerText='Natijangiz: '+score+' / '+data.length;document.getElementById('answers').innerHTML='';document.getElementById('feedback').innerText='Natija hozircha faqat shu sahifada ko‘rsatiladi; bazaga saqlanmaydi.';document.getElementById('scoreline').innerText='';document.getElementById('next').style.display='none'}
 </script>
 </body>
 </html>
