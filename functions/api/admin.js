@@ -134,11 +134,15 @@ export async function onRequestGet({ request, env }) {
     const admins = await response.json();
 
     if (!admins.length) {
-      return Response.json(
-        { admin: false },
-        { status: 403 }
-      );
-    }
+  return Response.json(
+    {
+      admin: false,
+      received_id: String(user.id),
+      found_count: admins.length
+    },
+    { status: 403 }
+  );
+}
 
     return Response.json({
       admin: true,
