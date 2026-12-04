@@ -81,7 +81,7 @@ export async function onRequestGet({ request, env }) {
 
     const dataCheckString = Array.from(params.entries())
       .filter(([key]) =>
-        key !== "hash" && key !== "signature"
+        key !== "hash"
       )
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([key, value]) => `${key}=${value}`)
