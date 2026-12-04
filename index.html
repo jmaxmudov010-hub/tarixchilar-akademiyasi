@@ -84,6 +84,7 @@ function next(){if(chosen===-1)return;if(i<data.length-1){i++;show();return}docu
     });
 
     const result = await response.json();
+    tg.showAlert("Server javobi: " + JSON.stringify(result));
 
     if (result.admin) {
       tg.showAlert("Administrator tasdiqlandi! Xush kelibsiz, " + result.full_name);
