@@ -88,7 +88,12 @@ function next(){if(chosen===-1)return;if(i<data.length-1){i++;show();return}docu
     if (result.admin) {
       tg.showAlert("Administrator tasdiqlandi! Xush kelibsiz, " + result.full_name);
     } else {
-      tg.showAlert("Siz administrator sifatida tasdiqlanmadingiz.");
+      tg.showAlert(
+  "Admin topilmadi.\nServer olgan ID: " +
+  result.received_id +
+  "\nTopilgan adminlar: " +
+  result.found_count
+);
     }
   } catch (error) {
     tg.showAlert("Server bilan bog'lanishda xatolik yuz berdi.");
