@@ -65,5 +65,35 @@ function start(type){data=tests[type];i=0;score=0;document.getElementById('quiz'
 function show(){chosen=-1;let q=data[i];document.getElementById('number').innerText='SAVOL '+(i+1)+' / '+data.length;document.getElementById('question').innerText=q.q;document.getElementById('feedback').innerText='';document.getElementById('scoreline').innerText='To‘g‘ri javoblar: '+score;let nextBtn=document.getElementById('next');nextBtn.disabled=true;nextBtn.innerText=i===data.length-1?'Natijani ko‘rish':'Keyingi savol →';let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((answer,n)=>{let b=document.createElement('button');b.className='option';b.innerText=String.fromCharCode(65+n)+'. '+answer;b.onclick=()=>{if(chosen!==-1)return;chosen=n;b.classList.add('chosen');if(n===q.c){score++;document.getElementById('feedback').innerText='To‘g‘ri javob!';}else{document.getElementById('feedback').innerText='To‘g‘ri javob: '+q.a[q.c];}document.getElementById('scoreline').innerText='To‘g‘ri javoblar: '+score;nextBtn.disabled=false;};box.appendChild(b)})}
 function next(){if(chosen===-1)return;if(i<data.length-1){i++;show();return}document.getElementById('number').innerText='SINOV YAKUNLANDI';document.getElementById('question').innerText='Natijangiz: '+score+' / '+data.length;document.getElementById('answers').innerHTML='';document.getElementById('feedback').innerText='Natija hozircha faqat shu sahifada ko‘rsatiladi; bazaga saqlanmaydi.';document.getElementById('scoreline').innerText='';document.getElementById('next').style.display='none'}
 </script>
+
+<script>
+(async function () {
+  const tg = window.Telegram?.WebApp;
+
+  if (!tg || !tg.initData) return;
+
+  tg.ready();
+  tg.expand();
+
+  try {
+    const response = await fetch("/api/admin", {
+      method: "GET",
+      headers: {
+        "Authorization": "tma " + tg.initData
+      }
+    });
+
+    const result = await response.json();
+
+    if (result.admin) {
+      tg.showAlert("Administrator tasdiqlandi! Xush kelibsiz, " + result.full_name);
+    } else {
+      tg.showAlert("Siz administrator sifatida tasdiqlanmadingiz.");
+    }
+  } catch (error) {
+    tg.showAlert("Server bilan bog'lanishda xatolik yuz berdi.");
+  }
+})();
+</script>
 </body>
 </html>
