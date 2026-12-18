@@ -1,105 +1,698 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101a2d">
-<title>Tarixchilar Akademiyasi</title>
-<style>
-:root{--navy:#101a2d;--navy2:#172641;--gold:#d7b56d;--cream:#f4f0e7;--ink:#172238;--muted:#aeb8c8;--line:rgba(255,255,255,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f1e9;color:var(--ink);font-family:Inter,Arial,sans-serif}button{font:inherit;cursor:pointer}.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1160px)/2));background:#0c1526;color:#fff;border-bottom:1px solid rgba(215,181,109,.25)}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:1.5px;font-size:13px}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:22px}.nav{display:flex;gap:25px;align-items:center}.nav a{color:#d8deea;text-decoration:none;font-size:13px}.nav a:hover{color:var(--gold)}.nav-cta,.primary{background:var(--gold);color:#172238;border:0;border-radius:6px;padding:12px 18px;font-weight:800}.hero{position:relative;min-height:590px;background:linear-gradient(90deg,rgba(8,15,27,.94) 0%,rgba(8,15,27,.78) 48%,rgba(8,15,27,.2) 100%),url('https://commons.wikimedia.org/wiki/Special:FilePath/The_Registan.jpg?width=1800') center/cover no-repeat;color:white;display:flex;align-items:center}.hero:after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(transparent,#101a2d)}.hero-inner{width:min(1160px,calc(100% - 44px));margin:auto;position:relative;z-index:1;padding:65px 0 95px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,76px);line-height:1.02;max-width:700px;margin:20px 0}.hero h1 span{color:var(--gold);font-style:italic}.hero p{color:#d2d8e2;line-height:1.8;max-width:520px;font-size:16px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.secondary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4);color:white;border-radius:6px;padding:12px 18px;font-weight:700}.hero-note{margin-top:42px;color:#d7dce5;font-size:11px;letter-spacing:2px;text-transform:uppercase}.hero-note b{color:var(--gold);font-size:18px;margin-right:8px}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.section{padding:76px 0}.section.dark{background:var(--navy);color:white}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a17e3e;font-weight:800}.section h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,43px);font-weight:500;margin:9px 0 0}.section.dark h2{color:#fff}.section-desc{color:#748095;font-size:13px;max-width:390px;line-height:1.7}.section.dark .section-desc{color:#aab4c4}.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.course{position:relative;min-height:330px;border-radius:10px;overflow:hidden;background:#24334b;color:#fff;isolation:isolate;cursor:pointer}.course:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,13,24,.95),rgba(7,13,24,.05) 78%);z-index:-1}.course img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}.course:hover img{transform:scale(1.06)}.course-content{position:absolute;left:23px;right:23px;bottom:24px}.course-tag{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}.course h3{font:26px Georgia,serif;margin:10px 0}.course p{font-size:12px;color:#d1d7e0;margin:0 0 16px}.course .arrow{color:var(--gold);font-size:13px;font-weight:800}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}.feature{border:1px solid var(--line);border-radius:8px;padding:22px;background:rgba(255,255,255,.035)}.feature .icon{font-size:25px}.feature h3{font:20px Georgia,serif;margin:15px 0 8px}.feature p{font-size:12px;line-height:1.7;color:#aeb8c8;margin:0}.quote{background:#e9e2d4;padding:54px 0}.quote-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.quote blockquote{font:italic clamp(22px,3vw,34px)/1.35 Georgia,serif;max-width:760px;margin:0;color:#27334a}.quote small{color:#8a6a32;letter-spacing:2px;font-size:10px;text-transform:uppercase;white-space:nowrap}.quiz-area{display:none;background:#fff;border:1px solid #e5e0d5;border-radius:10px;padding:24px;margin-top:25px;box-shadow:0 15px 40px rgba(20,30,50,.08)}.quiz-area h3{font:25px Georgia,serif}.quiz-meta{font-size:11px;color:#8c7955;letter-spacing:1px;text-transform:uppercase}.option{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;border:1px solid #e5e7eb;background:#f8f7f3;color:#243047;border-radius:7px}.option.chosen{border-color:#b28d4c;background:#f4ead5}.feedback{min-height:22px;font-weight:700;color:#52613d}.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}.quiz-actions button:disabled{opacity:.45;cursor:not-allowed}.footer{background:#0a1220;color:#aab4c4;padding:34px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer strong{color:var(--gold);letter-spacing:2px;font-size:11px}.credits{font-size:10px;line-height:1.8;color:#7f8a9d;max-width:700px}.credits a{color:#c6a96c}.mobile-menu{display:none}
-@media(max-width:760px){.topbar{height:62px}.nav a:not(.nav-cta){display:none}.nav{gap:0}.hero{min-height:560px;background-position:58% center}.hero-inner{padding-top:55px}.hero h1{font-size:47px}.section{padding:55px 0}.section-head{display:block}.section-desc{margin-top:12px}.courses{grid-template-columns:1fr}.course{min-height:270px}.features{grid-template-columns:1fr 1fr}.quote-inner{display:block}.quote small{display:block;margin-top:20px}.footer-inner{display:block}.credits{margin-top:14px}}
-@media(max-width:390px){.features{grid-template-columns:1fr}.hero h1{font-size:40px}.brand{font-size:11px}}
-</style>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jahongir Mahmudov • Tarix Akademiyasi</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: {
+                fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Cinzel', 'serif'] },
+                colors: {
+                    gold: { 400: '#F5C451', 500: '#D4AF37', 600: '#B59224' },
+                    academy: { 900: '#070B14', 800: '#0F172A', 700: '#1E293B' }
+                }
+            }}
+        }
+    </script>
+    <style>
+        body { background-color:#070B14; color:#F8FAFC; overflow:hidden; user-select:none; -webkit-tap-highlight-color:transparent; }
+        .glass { background:rgba(15,23,42,.72); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(212,175,55,.18); }
+        .glass-strong { background:rgba(11,17,32,.92); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-top:1px solid rgba(212,175,55,.25); }
+        .gold-gradient { background:linear-gradient(135deg,#F5C451 0%,#D4AF37 50%,#AA8217 100%); }
+        .gold-text { background:linear-gradient(135deg,#FDE68A 0%,#D4AF37 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        @keyframes floatUp { 0%{transform:translateY(0) scale(.7) rotate(0);opacity:1} 50%{transform:translateY(-130px) scale(1.25) rotate(-10deg);opacity:.9} 100%{transform:translateY(-280px) scale(1.1) rotate(12deg);opacity:0} }
+        .floating-emoji { position:absolute; bottom:12px; font-size:2rem; pointer-events:none; animation:floatUp 2.6s cubic-bezier(.22,1,.36,1) forwards; z-index:60; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
+        @keyframes pulse-red { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.2)} }
+        .live-dot { animation:pulse-red 1.5s infinite; }
+        ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:rgba(212,175,55,.3);border-radius:10px}
+        .drawer-closed{transform:translateY(100%);pointer-events:none} .drawer-open{transform:translateY(0);pointer-events:auto}
+        .drawer-transition{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+        .lesson-editor { width:min(calc(100% - 2rem),26rem); max-height:calc(100dvh - 2rem); }
+        .lesson-editor::backdrop { background:rgba(7,11,20,.72); backdrop-filter:blur(5px); }
+        .lesson-editor input { user-select:text; }
+    </style>
 </head>
-<body>
-<nav class="topbar">
-  <div class="brand"><div class="brand-mark">T</div><div>TARIXCHILAR<br>AKADEMIYASI</div></div>
-  <div class="nav"><a href="#kurslar">Yo‘nalishlar</a><a href="#imkoniyatlar">Imkoniyatlar</a><a href="#test">Sinov testi</a><button class="nav-cta" onclick="document.getElementById('kurslar').scrollIntoView({behavior:'smooth'})">Boshlash ↗</button></div>
-</nav>
-<header class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow">Tarix • Bilim • Taraqqiyot</div>
-    <h1>O‘tmishni anglang.<br><span>Kelajakni yarating.</span></h1>
-    <p>Tarixni shunchaki yodlamang — voqealar mohiyatini tushuning, bilimlaringizni sinang va o‘z natijangizni yangi bosqichga olib chiqing.</p>
-    <div class="hero-actions"><button class="primary" onclick="document.getElementById('kurslar').scrollIntoView({behavior:'smooth'})">Akademiyaga kirish →</button><button class="secondary" onclick="start(0)">Namunaviy testni ko‘rish</button></div>
-    <div class="hero-note"><b>✦</b> Har bir sana ortida bir tarix, har bir tarix ortida bir saboq bor</div>
-  </div>
-</header>
-<section class="section" id="kurslar">
-  <div class="wrap">
-    <div class="section-head"><div><div class="kicker">Bilim yo‘nalishlari</div><h2>O‘rganish safarini boshlang</h2></div><p class="section-desc">O‘zingizga kerakli yo‘nalishni tanlang. Har bir bo‘lim tarixiy bilim, mantiqiy fikrlash va mustaqil tahlilni rivojlantirishga xizmat qiladi.</p></div>
-    <div class="courses">
-      <article class="course" onclick="start(0)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Amir_Teymur_portrait._Mir_Mohsun_Nevvab.jpg?width=900" alt="Amir Temur tarixiy portreti"><div class="course-content"><div class="course-tag">01 • Movarounnahr</div><h3>O‘zbekiston tarixi</h3><p>Qadimgi davrlardan mustaqillikkacha</p><span class="arrow">Yo‘nalishni ochish →</span></div></article>
-      <article class="course" onclick="start(1)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_Rome_.jpg?width=900" alt="Rim Kolizeyi"><div class="course-content"><div class="course-tag">02 • Jahon sivilizatsiyalari</div><h3>Jahon tarixi</h3><p>Qadimgi dunyo va buyuk sivilizatsiyalar</p><span class="arrow">Yo‘nalishni ochish →</span></div></article>
-      <article class="course" onclick="start(2)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Illuminated_manuscript.jpg?width=900" alt="O‘rta asr bezakli qo‘lyozmasi"><div class="course-content"><div class="course-tag">03 • Imtihon tayyorgarligi</div><h3>Milliy sertifikat</h3><p>Bilimingizni imtihon formatida sinang</p><span class="arrow">Sinovga o‘tish →</span></div></article>
-    </div>
-  </div>
-</section>
-<section class="section dark" id="imkoniyatlar">
-  <div class="wrap">
-    <div class="section-head"><div><div class="kicker">Akademiya imkoniyatlari</div><h2>Bilimni natijaga aylantiring</h2></div><p class="section-desc">Platforma bosqichma-bosqich kengayadi. Hozirgi versiyada namunaviy test ishlaydi; onlayn baza, reyting va administrator vositalari keyingi bosqichlarda ulanadi.</p></div>
-    <div class="features">
-      <div class="feature"><div class="icon">📜</div><h3>Mavzuli testlar</h3><p>Tarixiy mavzular bo‘yicha bilimni mustahkamlash.</p></div>
-      <div class="feature"><div class="icon">🏛️</div><h3>Tarixiy tafakkur</h3><p>Voqealar, sabablar va oqibatlarni tahlil qilish.</p></div>
-      <div class="feature"><div class="icon">🏆</div><h3>Bilimlar reytingi</h3><p>Natijalarni jamlash va o‘sishni kuzatish imkoniyati — keyingi bosqichda.</p></div>
-      <div class="feature"><div class="icon">✒️</div><h3>Yozma savollar</h3><p>Tarixiy tushunchalarni o‘z so‘zingiz bilan izohlash — rejalashtirilgan imkoniyat.</p></div>
-    </div>
-  </div>
-</section>
-<section class="quote"><div class="wrap quote-inner"><blockquote>“Tarix — xalqning xotirasi. Xotirasini yo‘qotgan xalq kelajagini ham yo‘qotadi.”</blockquote><small>Akademiya tamoyili</small></div></section>
-<section class="section" id="test"><div class="wrap"><div class="section-head"><div><div class="kicker">Bilimingizni tekshiring</div><h2>Namunaviy sinov</h2></div><p class="section-desc">Quyidagi savollar hozircha namuna sifatida sayt ichida joylashtirilgan. Ular hali Supabase bazasidan olinmaydi.</p></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary" onclick="start(0)">O‘zbekiston tarixi</button><button class="secondary" style="background:#fff;color:#172238;border-color:#d8d1c3" onclick="start(1)">Jahon tarixi</button><button class="secondary" style="background:#fff;color:#172238;border-color:#d8d1c3" onclick="start(2)">Milliy sertifikat</button></div>
-  <div id="quiz" class="quiz-area"><div class="quiz-meta" id="number"></div><h3 id="question"></h3><div id="answers"></div><p class="feedback" id="feedback"></p><div class="quiz-actions"><span class="muted" id="scoreline"></span><button class="primary" id="next" onclick="next()" disabled>Keyingi savol →</button></div></div>
-</div></section>
-<footer class="footer"><div class="wrap footer-inner"><div><strong>TARIXCHILAR AKADEMIYASI</strong><div style="font:20px Georgia,serif;color:#fff;margin-top:8px">Bilim sari yangi bosqich.</div></div><div class="credits">Tarixiy tasvirlar: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:The_Registan.jpg" target="_blank" rel="noopener">Registon</a>, <a href="https://commons.wikimedia.org/wiki/File:Amir_Teymur_portrait._Mir_Mohsun_Nevvab.jpg" target="_blank" rel="noopener">Amir Temur portreti</a>, <a href="https://commons.wikimedia.org/wiki/File:Colosseum_Rome_.jpg" target="_blank" rel="noopener">Kolizey</a>, <a href="https://commons.wikimedia.org/wiki/File:Illuminated_manuscript.jpg" target="_blank" rel="noopener">qo‘lyozma</a>. Mualliflik va litsenziya ma’lumotlari manba sahifalarida.</div><div style="font-size:11px;margin-top:15px">© 2026 Tarixchilar Akademiyasi</div></div></footer>
-<script>
-const tests=[
-[{q:"Amir Temur qachon tug‘ilgan?",a:["1336-yil","1340-yil","1326-yil","1350-yil"],c:0},{q:"Jaloliddin Manguberdi qaysi davlat hukmdori?",a:["Somoniylar","Xorazmshohlar","Qoraxoniylar","Saljuqiylar"],c:1},{q:"Samarqand qaysi davlatning poytaxti bo‘lgan?",a:["Temuriylar","Rim","Vizantiya","Misr"],c:0}],
-[{q:"G‘arbiy Rim imperiyasi qachon qulagan?",a:["395-yil","476-yil","1453-yil","410-yil"],c:1},{q:"Buyuk geografik kashfiyotlar davri qaysi asrda boshlandi?",a:["XII asr","XIII asr","XV asr","XVIII asr"],c:2},{q:"Konstantinopol qachon egallangan?",a:["1204-yil","1453-yil","1492-yil","1517-yil"],c:1}],
-[{q:"Amir Temur qachon tug‘ilgan?",a:["1336-yil","1340-yil","1326-yil","1350-yil"],c:0},{q:"G‘arbiy Rim qachon qulagan?",a:["395-yil","476-yil","1453-yil","410-yil"],c:1},{q:"Jaloliddin Manguberdi qaysi davlat hukmdori?",a:["Somoniylar","Xorazmshohlar","Qoraxoniylar","Saljuqiylar"],c:1}]
-];
-let data=[],i=0,score=0,chosen=-1;
-function start(type){data=tests[type];i=0;score=0;document.getElementById('quiz').style.display='block';document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('next').style.display='inline-block';show()}
-function show(){chosen=-1;let q=data[i];document.getElementById('number').innerText='SAVOL '+(i+1)+' / '+data.length;document.getElementById('question').innerText=q.q;document.getElementById('feedback').innerText='';document.getElementById('scoreline').innerText='To‘g‘ri javoblar: '+score;let nextBtn=document.getElementById('next');nextBtn.disabled=true;nextBtn.innerText=i===data.length-1?'Natijani ko‘rish':'Keyingi savol →';let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((answer,n)=>{let b=document.createElement('button');b.className='option';b.innerText=String.fromCharCode(65+n)+'. '+answer;b.onclick=()=>{if(chosen!==-1)return;chosen=n;b.classList.add('chosen');if(n===q.c){score++;document.getElementById('feedback').innerText='To‘g‘ri javob!';}else{document.getElementById('feedback').innerText='To‘g‘ri javob: '+q.a[q.c];}document.getElementById('scoreline').innerText='To‘g‘ri javoblar: '+score;nextBtn.disabled=false;};box.appendChild(b)})}
-function next(){if(chosen===-1)return;if(i<data.length-1){i++;show();return}document.getElementById('number').innerText='SINOV YAKUNLANDI';document.getElementById('question').innerText='Natijangiz: '+score+' / '+data.length;document.getElementById('answers').innerHTML='';document.getElementById('feedback').innerText='Natija hozircha faqat shu sahifada ko‘rsatiladi; bazaga saqlanmaydi.';document.getElementById('scoreline').innerText='';document.getElementById('next').style.display='none'}
-</script>
+<body class="h-[100dvh] w-full flex flex-col justify-between bg-academy-900 relative overflow-hidden">
+    <div class="fixed top-[-10%] left-[-15%] w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-[10%] right-[-15%] w-80 h-80 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <header class="w-full px-3 py-2.5 glass z-30 flex items-center justify-between gap-2 shrink-0 border-b border-gold-500/20">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <div class="relative shrink-0"><div class="w-10 h-10 rounded-full gold-gradient p-[2px] shadow-lg shadow-gold-500/20"><div class="w-full h-full rounded-full bg-academy-900 flex items-center justify-center font-serif font-bold text-gold-400 text-sm">JM</div></div><span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-academy-900 rounded-full"></span></div>
+            <div class="min-w-0"><h1 class="font-serif text-sm sm:text-base font-bold gold-text truncate leading-tight">Jahongir Mahmudov</h1><div class="flex items-center gap-2 text-[11px] text-slate-300 mt-0.5"><span class="inline-flex items-center gap-1 bg-red-600/20 text-red-400 border border-red-500/30 px-1.5 py-0.2 rounded-full font-semibold tracking-wider text-[10px]"><span class="w-1.5 h-1.5 rounded-full bg-red-500 live-dot"></span>LIVE</span><button onclick="openParticipantsDrawer()" class="inline-flex items-center gap-1 text-slate-200 bg-academy-800/80 border border-slate-700/60 px-2 py-0.5 rounded-full active:scale-95 transition"><i data-lucide="users" class="w-3 h-3 text-gold-400"></i><span id="viewerCount">0</span><span class="hidden sm:inline text-[10px]">ishtirokchi</span></button></div></div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button id="joinLeaveBtn" onclick="toggleJoinLeave()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-red-600/20 border border-red-500/40 text-xs font-semibold text-red-300 active:scale-95 transition"><i data-lucide="log-out" class="w-3.5 h-3.5" id="joinLeaveIcon"></i><span id="joinLeaveText">Chiqish</span></button>
+            <span id="adminBadge" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gold-500/15 border border-gold-500/40 text-xs font-semibold text-gold-300"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>Ustoz</span></span>
+        </div>
+    </header>
+
+    <div id="statusToast" role="status" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-[70] w-max max-w-[90vw] opacity-0 -translate-y-2 transition-all duration-300"><div class="glass px-4 py-2 rounded-full border border-gold-500/40 shadow-xl flex items-center gap-2 text-xs font-semibold text-white"><span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="toastText">Darsga muvaffaqiyatli qo'shildingiz</span></div></div>
+
+    <main class="flex-1 relative flex flex-col p-3 overflow-hidden min-h-0">
+        <div class="relative w-full flex-1 rounded-3xl overflow-hidden border border-gold-500/25 shadow-2xl shadow-black/60 bg-gradient-to-b from-slate-900 via-academy-800 to-academy-900 flex flex-col justify-between">
+            <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 20% 30%,#D4AF37 1px,transparent 1px),radial-gradient(circle at 80% 70%,#3B82F6 1px,transparent 1px);background-size:32px 32px"></div>
+            <div class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 text-center">
+                <div class="relative mb-4"><div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full gold-gradient p-1 shadow-[0_0_40px_rgba(212,175,55,0.28)]"><div class="w-full h-full rounded-full bg-academy-800 flex flex-col items-center justify-center relative overflow-hidden"><span class="font-serif text-4xl sm:text-5xl font-bold gold-text">JM</span><span class="text-[10px] tracking-widest uppercase text-gold-400/80 mt-1">Ustoz</span></div></div><div id="selfHandBadge" class="hidden absolute -top-1 -right-1 bg-amber-500 text-academy-900 px-2 py-0.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-1 animate-bounce">✋ Qo'lingiz ko'tarilgan</div></div>
+                <div class="flex max-w-full items-center gap-2.5">
+                    <div class="glass px-4 py-2 rounded-2xl min-w-0 max-w-sm border border-gold-500/20">
+                        <p class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">Jonli dars mavzusi</p>
+                        <h2 id="lessonTopic" class="text-base sm:text-lg font-bold text-white mt-0.5 leading-snug break-words">Temuriylar davri — Milliy sertifikat tahlili</h2>
+                        <p class="text-xs text-slate-400 mt-1 flex items-center justify-center gap-1.5"><i data-lucide="clock" class="w-3 h-3 shrink-0" aria-hidden="true"></i><span id="streamTimer" class="shrink-0 tabular-nums">00:00:00</span><span aria-hidden="true">•</span><span id="lessonQuality" class="min-w-0 break-words">HD 1080p</span></p>
+                    </div>
+                    <button id="editLessonButton" type="button" hidden aria-haspopup="dialog" class="glass inline-flex shrink-0 items-center gap-1.5 rounded-xl border-gold-500/30 px-2.5 py-2 text-xs font-semibold text-gold-400 transition hover:bg-gold-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 active:scale-95"><i data-lucide="pencil" class="h-3.5 w-3.5" aria-hidden="true"></i>Tahrirlash</button>
+                </div>
+                <div class="mt-4 flex max-w-full flex-wrap items-center justify-center gap-2">
+                    <button id="joinVoiceButton" type="button" class="gold-gradient inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold text-academy-900 shadow-lg shadow-gold-500/20 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 active:scale-95"><i data-lucide="headphones" class="h-4 w-4" aria-hidden="true"></i>Jonli ovozga ulanish</button>
+                    <button id="editVoiceLinkButton" type="button" hidden aria-haspopup="dialog" aria-label="Havola (tahrirlash)" class="glass min-h-11 rounded-xl border-gold-500/30 px-2.5 py-2 text-xs font-semibold text-gold-400 transition hover:bg-gold-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400 active:scale-95"><span class="flex items-center gap-1.5"><i data-lucide="link" class="h-3.5 w-3.5" aria-hidden="true"></i>Havola</span></button>
+                </div>
+                <div id="teacherQuickBar" class="hidden mt-4 flex items-center gap-2"><button onclick="openAnalyticsDrawer()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold active:scale-95 transition"><i data-lucide="hand" class="w-4 h-4"></i><span>Qo'l ko'targanlar: <b id="topHandCount">0</b></span></button><button onclick="openQuizCreator()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl gold-gradient text-academy-900 text-xs font-bold active:scale-95 transition shadow-lg shadow-gold-500/20"><i data-lucide="help-circle" class="w-4 h-4"></i><span>Quiz tashlash</span></button></div>
+            </div>
+            <div class="absolute top-3 left-3 z-20 flex flex-col gap-1.5"><div class="glass px-2.5 py-1 rounded-full text-[11px] text-slate-200 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Realtime ulangan</div><div id="micStatusPill" class="hidden glass px-2.5 py-1 rounded-full text-[11px] text-red-400 flex items-center gap-1.5 border-red-500/30"><i data-lucide="mic-off" class="w-3 h-3"></i>Mikrofon o'chiq</div></div>
+            <div id="streamReactionsZone" class="absolute bottom-2 right-3 w-28 h-72 pointer-events-none z-20 overflow-visible"></div>
+            <div class="relative z-10 px-4 pb-3 flex items-center justify-between text-[11px] text-slate-400"><span class="flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>Tarix Akademiyasi • 2026</span><span id="lastActivityHint" class="text-gold-400/90 font-medium truncate max-w-[180px]">Efir faol</span></div>
+            <div id="leftLessonOverlay" class="hidden absolute inset-0 z-40 bg-academy-900/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center"><div class="w-20 h-20 rounded-full bg-academy-800 border border-gold-500/30 flex items-center justify-center mb-4 shadow-xl"><i data-lucide="log-out" class="w-9 h-9 text-gold-400"></i></div><h2 class="font-serif text-xl font-bold gold-text">Siz darsdan chiqdingiz</h2><p class="text-xs text-slate-300 mt-2 max-w-xs leading-relaxed">Jahongir Mahmudovning jonli darsi davom etmoqda. Istagan paytda darsga qaytib qo'shilishingiz mumkin.</p><button onclick="toggleJoinLeave()" class="mt-6 px-6 py-3 rounded-2xl gold-gradient text-academy-900 font-bold text-sm shadow-lg flex items-center gap-2 active:scale-95 transition"><i data-lucide="log-in" class="w-4 h-4"></i>Darsga qaytish / kirish</button></div>
+        </div>
+    </main>
+
+    <nav class="w-full px-3 pb-4 pt-2.5 glass-strong z-30 shrink-0 relative">
+        <div id="mainReactionsPopup" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 glass px-3 py-2 rounded-2xl border border-gold-500/30 shadow-2xl flex items-center gap-2 z-50"><button onclick="sendReaction('👍','stream')" class="text-2xl p-1">👍</button><button onclick="sendReaction('❤️','stream')" class="text-2xl p-1">❤️</button><button onclick="sendReaction('🔥','stream')" class="text-2xl p-1">🔥</button><button onclick="sendReaction('👏','stream')" class="text-2xl p-1">👏</button><button onclick="sendReaction('🎓','stream')" class="text-2xl p-1">🎓</button></div>
+        <div class="max-w-md mx-auto flex items-center justify-between gap-1.5">
+            <button onclick="closeAllDrawers()" class="flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-2xl bg-academy-800/90 border border-slate-700/70 text-gold-400 active:scale-95 transition"><i data-lucide="radio" class="w-5 h-5"></i><span class="text-[10px] font-medium">Efir</span></button>
+            <button onclick="openParticipantsDrawer()" class="flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-2xl bg-academy-800/90 border border-slate-700/70 text-slate-200 active:scale-95 transition"><i data-lucide="users" class="w-5 h-5"></i><span class="text-[10px] font-medium">Odamlar</span></button>
+            <button id="handBtn" onclick="toggleHand()" class="flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-2xl bg-academy-800/90 border border-slate-700/70 text-slate-200 active:scale-95 transition"><span class="text-lg leading-none">✋</span><span class="text-[10px] font-medium" id="handText">Qo'l</span></button>
+            <button id="reactionOrStatsBtn" onclick="handleReactionOrStats()" class="flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-2xl bg-academy-800/90 border border-gold-500/30 text-gold-400 active:scale-95 transition"><i data-lucide="smile-plus" class="w-5 h-5" id="reactionOrStatsIcon"></i><span class="text-[10px] font-medium" id="reactionOrStatsText">Reaksiya</span></button>
+            <button onclick="openChatDrawer()" class="relative flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-2xl gold-gradient text-academy-900 font-bold shadow-lg active:scale-95 transition"><i data-lucide="message-square" class="w-5 h-5"></i><span class="text-[10px] font-bold">Chat</span><span id="chatBadge" class="hidden absolute -top-1.5 -right-1 bg-red-600 text-white text-[10px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center border-2 border-academy-900">0</span></button>
+        </div>
+    </nav>
+
+    <div id="chatDrawer" class="fixed inset-0 z-40 drawer-closed drawer-transition flex flex-col justify-end"><div onclick="closeChatDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div><div class="relative w-full h-[88dvh] bg-academy-900 border-t border-gold-500/30 rounded-t-3xl flex flex-col shadow-2xl overflow-hidden z-10">
+        <div class="px-4 py-3 glass border-b border-gold-500/20 flex items-center justify-between shrink-0"><div class="flex items-center gap-2.5"><div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div><div><h3 class="text-sm font-bold text-white leading-tight">Jonli Dars Chati</h3><p class="text-[11px] text-slate-400"><span id="chatMemberCount">0</span> ta qatnashchi • Savol va Quizlar</p></div></div><div class="flex items-center gap-2"><button id="chatQuizBtn" onclick="openQuizCreator()" class="hidden px-2.5 py-1.5 rounded-xl gold-gradient text-academy-900 text-xs font-bold flex items-center gap-1"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>Quiz</button><button id="chatStatsBtn" onclick="openAnalyticsDrawer()" class="hidden p-2 rounded-xl bg-academy-800 border border-gold-500/30 text-gold-400"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></button><button onclick="closeChatDrawer()" class="p-2 rounded-xl bg-academy-800 text-slate-300"><i data-lucide="chevron-down" class="w-5 h-5"></i></button></div></div>
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 relative"></div><div id="chatReactionsZone" class="absolute bottom-16 right-4 w-24 h-64 pointer-events-none z-20 overflow-visible"></div>
+        <div id="chatReactionsPopup" class="hidden absolute bottom-16 right-3 glass px-2.5 py-1.5 rounded-2xl border border-gold-500/30 shadow-xl flex items-center gap-1.5 z-30"><button onclick="sendReaction('👍','chat')" class="text-xl p-1">👍</button><button onclick="sendReaction('❤️','chat')" class="text-xl p-1">❤️</button><button onclick="sendReaction('🔥','chat')" class="text-xl p-1">🔥</button><button onclick="sendReaction('👏','chat')" class="text-xl p-1">👏</button><button onclick="sendReaction('🎓','chat')" class="text-xl p-1">🎓</button></div>
+        <div class="p-3 glass-strong border-t border-slate-800 flex items-center gap-2 shrink-0"><input id="chatInput" type="text" placeholder="Savol yoki fikr yozing..." class="flex-1 bg-academy-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold-500/60" onkeydown="if(event.key==='Enter')sendChatMessage()"><button onclick="toggleReactionsPopup('chat')" class="p-2.5 rounded-xl bg-academy-800 border border-gold-500/30 text-gold-400"><i data-lucide="smile" class="w-5 h-5"></i></button><button onclick="sendChatMessage()" class="p-2.5 rounded-xl gold-gradient text-academy-900"><i data-lucide="send" class="w-5 h-5"></i></button></div>
+    </div></div>
+
+    <div id="quizCreatorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"><div onclick="closeQuizCreator()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div><div class="relative w-full max-w-md glass rounded-3xl border border-gold-500/35 p-4 shadow-2xl max-h-[90dvh] overflow-y-auto z-10">
+        <div class="flex items-center justify-between mb-3"><h3 class="text-base font-bold gold-text font-serif">Chatga Quiz Tashlash</h3><button onclick="closeQuizCreator()" class="p-1.5 rounded-lg bg-academy-800 text-slate-300"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+        <div class="mb-3"><p class="text-[11px] text-slate-400 mb-1.5">Tayyor tarixiy savol shablonlari:</p><div class="flex gap-1.5 overflow-x-auto pb-1"><button onclick="fillQuizTemplate(0)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-lg bg-academy-800 border border-gold-500/30 text-gold-300">Amir Temur</button><button onclick="fillQuizTemplate(1)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-lg bg-academy-800 border border-gold-500/30 text-gold-300">Mirzo Ulug'bek</button><button onclick="fillQuizTemplate(2)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-lg bg-academy-800 border border-gold-500/30 text-gold-300">Boburiylar</button></div></div>
+        <div class="space-y-2.5 text-sm"><div><label class="text-[11px] text-slate-300">Savol matni:</label><textarea id="qText" rows="2" placeholder="Savol matni..." class="w-full mt-1 bg-academy-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm"></textarea></div><div class="grid grid-cols-1 gap-2"><input id="qOptA" type="text" placeholder="A) Variant" class="bg-academy-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm"><input id="qOptB" type="text" placeholder="B) Variant" class="bg-academy-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm"><input id="qOptC" type="text" placeholder="C) Variant" class="bg-academy-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm"><input id="qOptD" type="text" placeholder="D) Variant" class="bg-academy-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm"></div><div><label class="text-[11px] text-slate-300">To'g'ri javob:</label><select id="qCorrect" class="w-full mt-1 bg-academy-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm"><option value="0">A varianti</option><option value="1">B varianti</option><option value="2">C varianti</option><option value="3">D varianti</option></select></div><button onclick="broadcastQuiz()" class="w-full mt-2 py-2.5 rounded-xl gold-gradient text-academy-900 font-bold text-sm">Hammaga yuborish (Chatga tashlash)</button></div>
+    </div></div>
+
+    <div id="analyticsDrawer" class="fixed inset-0 z-50 drawer-closed drawer-transition flex flex-col justify-end"><div onclick="closeAnalyticsDrawer()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div><div class="relative w-full h-[85dvh] bg-academy-900 border-t border-gold-500/35 rounded-t-3xl flex flex-col shadow-2xl overflow-hidden z-10">
+        <div class="px-4 py-3 glass border-b border-gold-500/20 flex items-center justify-between"><div><h3 class="text-sm font-bold gold-text font-serif">Ustoz Boshqaruv va Statistika</h3><p class="text-[11px] text-slate-400">Real-vaqt ko'rsatkichlari</p></div><button onclick="closeAnalyticsDrawer()" class="p-2 rounded-xl bg-academy-800 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+        <div class="flex-1 overflow-y-auto p-4 space-y-5"><div class="grid grid-cols-3 gap-2"><div class="glass p-3 rounded-2xl text-center"><p class="text-[10px] text-slate-400 uppercase">Aniqlik</p><p class="text-xl font-bold text-emerald-400 mt-0.5" id="statAccuracy">0%</p></div><div class="glass p-3 rounded-2xl text-center"><p class="text-[10px] text-slate-400 uppercase">Ovozlar</p><p class="text-xl font-bold text-gold-400 mt-0.5" id="statTotalVotes">0</p></div><div class="glass p-3 rounded-2xl text-center"><p class="text-[10px] text-slate-400 uppercase">Qo'l ko'tardi</p><p class="text-xl font-bold text-amber-400 mt-0.5" id="statHandCount">0</p></div></div>
+            <div><h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">✋ Qo'l ko'targan o'quvchilar</h4><div id="raisedHandsList" class="space-y-2"></div></div><div><h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Quiz natijalari</h4><div id="quizRespondentsList" class="space-y-1.5"></div></div><div><h4 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-2">Eng faol o'quvchilar (Reyting)</h4><div id="leaderboardList" class="space-y-1.5"></div></div>
+        </div>
+    </div></div>
+
+    <div id="participantsDrawer" class="fixed inset-0 z-50 drawer-closed drawer-transition flex flex-col justify-end"><div onclick="closeParticipantsDrawer()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div><div class="relative w-full h-[85dvh] bg-academy-900 border-t border-gold-500/35 rounded-t-3xl flex flex-col shadow-2xl overflow-hidden z-10">
+        <div class="px-4 py-3 glass border-b border-gold-500/20 flex items-center justify-between shrink-0"><div><h3 class="text-sm font-bold gold-text font-serif flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-gold-400"></i>Darsdagi qatnashchilar</h3><p class="text-[11px] text-slate-400">Jami <span id="drawerParticipantCount">0</span> ta odam online</p></div><button onclick="closeParticipantsDrawer()" class="p-2 rounded-xl bg-academy-800 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+        <div class="p-3 border-b border-slate-800/80 bg-academy-900/90 space-y-2 shrink-0"><div class="relative"><i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i><input id="participantSearch" type="text" oninput="renderParticipants()" placeholder="Ismini qidirish..." class="w-full bg-academy-800 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-white"></div><div class="flex items-center gap-1.5 overflow-x-auto"><button onclick="setParticipantFilter('all')" id="filterAll" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/40 shrink-0">Barchasi</button><button onclick="setParticipantFilter('hand')" id="filterHand" class="px-2.5 py-1 rounded-lg text-[11px] bg-academy-800 text-slate-300 border border-slate-700 shrink-0">✋ Qo'l ko'targan</button><button onclick="setParticipantFilter('speaking')" id="filterSpeaking" class="px-2.5 py-1 rounded-lg text-[11px] bg-academy-800 text-slate-300 border border-slate-700 shrink-0">🎙 Gapirmoqda</button></div></div>
+        <div id="participantsList" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+    </div></div>
+
+    <dialog id="lessonEditor" aria-labelledby="lessonEditorTitle" class="lesson-editor m-auto rounded-3xl border border-gold-500/30 bg-academy-800 p-0 text-white shadow-2xl shadow-black/60">
+        <form id="lessonEditorForm" class="space-y-4 p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <p class="text-[10px] font-semibold uppercase tracking-widest text-gold-400">Jonli dars</p>
+                    <h2 id="lessonEditorTitle" class="mt-1 text-lg font-bold">Dars mavzusini tahrirlash</h2>
+                </div>
+                <button id="closeLessonEditor" type="button" aria-label="Yopish" class="rounded-xl border border-gold-500/20 p-2 text-gold-400 hover:bg-gold-500/10 focus-visible:outline focus-visible:outline-gold-400"><i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i></button>
+            </div>
+            <label class="block text-xs font-semibold text-slate-200">
+                Mavzu nomi
+                <input id="lessonTopicInput" name="topic" type="text" required maxlength="120" pattern=".*\S.*" autofocus class="mt-1.5 w-full rounded-xl border border-slate-700 bg-academy-900 px-3 py-2.5 text-base font-normal text-white focus:border-gold-500 focus:outline-none">
+            </label>
+            <div class="grid gap-3 sm:grid-cols-2">
+                <label class="block text-xs font-semibold text-slate-200">
+                    Davomiyligi
+                    <input id="lessonDurationInput" name="duration" type="text" required maxlength="8" pattern="[0-9]{2}:[0-5][0-9]:[0-5][0-9]" placeholder="00:00:00" aria-describedby="lessonDurationHint" class="mt-1.5 w-full rounded-xl border border-slate-700 bg-academy-900 px-3 py-2.5 text-base font-normal tabular-nums text-white focus:border-gold-500 focus:outline-none">
+                    <span id="lessonDurationHint" class="mt-1.5 block text-[11px] font-normal text-slate-400">Soat:daqiqa:soniya</span>
+                </label>
+                <label class="block text-xs font-semibold text-slate-200">
+                    Sifati
+                    <input id="lessonQualityInput" name="quality" type="text" required maxlength="24" pattern=".*\S.*" placeholder="HD 1080p" class="mt-1.5 w-full rounded-xl border border-slate-700 bg-academy-900 px-3 py-2.5 text-base font-normal text-white focus:border-gold-500 focus:outline-none">
+                </label>
+            </div>
+            <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-gold-500/20 bg-gold-500/5 px-3 py-2.5 text-xs text-slate-200">
+                <input name="announce" type="checkbox" class="h-4 w-4 accent-gold-400">
+                Yangilanishni chatga yuborish
+            </label>
+            <div class="flex justify-end gap-2">
+                <button id="cancelLessonEdit" type="button" class="rounded-xl border border-slate-700 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:bg-academy-700 focus-visible:outline focus-visible:outline-gold-400">Bekor qilish</button>
+                <button type="submit" class="gold-gradient inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-academy-900 shadow-lg focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-gold-400 active:scale-95"><i data-lucide="check" class="h-4 w-4" aria-hidden="true"></i>Saqlash</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="voiceLinkEditor" aria-labelledby="voiceLinkEditorTitle" class="lesson-editor m-auto rounded-3xl border border-gold-500/30 bg-academy-800 p-0 text-white shadow-2xl shadow-black/60">
+        <form id="voiceLinkForm" class="space-y-4 p-5 sm:p-6" novalidate>
+            <div>
+                <p class="text-[10px] font-semibold uppercase tracking-widest text-gold-400">Jonli efir</p>
+                <h2 id="voiceLinkEditorTitle" class="mt-1 text-lg font-bold">Efir havolasini tahrirlash</h2>
+            </div>
+            <label class="block text-xs font-semibold text-slate-200">
+                Telegram ovozli yoki video chat havolasi
+                <input id="voiceLinkInput" type="url" required placeholder="https://t.me/..." autocomplete="off" aria-describedby="voiceLinkError" autofocus class="mt-1.5 w-full rounded-xl border border-slate-700 bg-academy-900 px-3 py-2.5 text-base font-normal text-white focus:border-gold-500 focus:outline-none">
+            </label>
+            <p id="voiceLinkError" role="alert" class="empty:hidden text-xs text-red-300"></p>
+            <div class="flex justify-end gap-2">
+                <button id="cancelVoiceLinkEdit" type="button" class="rounded-xl border border-slate-700 px-3.5 py-2.5 text-xs font-semibold text-slate-300 hover:bg-academy-700 focus-visible:outline focus-visible:outline-gold-400">Bekor qilish</button>
+                <button type="submit" class="gold-gradient inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-academy-900 shadow-lg focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-gold-400 active:scale-95"><i data-lucide="check" class="h-3.5 w-3.5" aria-hidden="true"></i>Saqlash</button>
+            </div>
+        </form>
+    </dialog>
 
 <script>
-(async function () {
-  const tg = window.Telegram?.WebApp;
+const SUPABASE_URL = 'https://ytgxptneemzkzkcxbnud.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_bd9sLIftNTmuQcFaW28iIw_vUP8llqS';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  if (!tg || !tg.initData) return;
+const ADMIN_ID = 6047026847;
+const tgWebApp = window.Telegram?.WebApp;
+const tgUser = tgWebApp?.initDataUnsafe?.user || null;
+const currentUserId = Number(tgUser?.id) || getFallbackSessionId();
+const isTeacher = currentUserId === ADMIN_ID;
+const currentUserName = tgUser
+    ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || (isTeacher ? 'Jahongir Mahmudov' : "O'quvchi")
+    : (isTeacher ? 'Jahongir Mahmudov' : `Mehmon #${String(currentUserId).slice(-4)}`);
 
-  tg.ready();
-  tg.expand();
-
-  try {
-    const response = await fetch("/api/admin", {
-      method: "GET",
-      headers: {
-        "Authorization": "tma " + tg.initData
-      }
-    });
-
-    const result = await response.json();
-    tg.showAlert("Server javobi: " + JSON.stringify(result));
-
-    if (result.admin) {
-      tg.showAlert("Administrator tasdiqlandi! Xush kelibsiz, " + result.full_name);
-    } else {
-      tg.showAlert(
-  "Admin topilmadi.\nServer olgan ID: " +
-  result.received_id +
-  "\nTopilgan adminlar: " +
-  result.found_count
-);
+function getFallbackSessionId(){
+    try{
+        let id=Number(sessionStorage.getItem('tarix-akademiyasi:guest-id'));
+        if(!id){id=Math.floor(100000000+Math.random()*899999999);sessionStorage.setItem('tarix-akademiyasi:guest-id',String(id));}
+        return id;
+    }catch{
+        return Math.floor(100000000+Math.random()*899999999);
     }
-  } catch (error) {
-    tg.showAlert("Server bilan bog'lanishda xatolik yuz berdi.");
-  }
-})();
+}
+
+function getInitials(name){
+    const parts=String(name||'').trim().split(/\s+/).filter(Boolean);
+    return (parts.slice(0,2).map(p=>p[0]).join('')||'ST').toUpperCase();
+}
+
+let isJoined=true,isHandRaised=false,unreadCount=0,isChatOpen=false,participantFilter='all',voiceLink='';
+let participants=[];
+let messages=[];
+let votesByMessage={};
+let raisedHands=[];
+let leaderboard=[];
+let viewerCount=0;
+let realtimeChannel=null;
+
+const quizTemplates=[
+{q:"Amir Temurning 'Kuch — adolatdadir' shiori qaysi manbada keltirilgan?",opts:['Zafarnoma','Temur tuzuklari','Boburnoma','Tarixi Rashidiy'],correct:1},
+{q:'Mirzo Ulug‘bek rasadxonasi nechanchi yilda qurib bitkazilgan?',opts:['1417-yil','1420-yil','1428-1429-yillar','1437-yil'],correct:2},
+{q:'Zahiriddin Muhammad Bobur qaysi jangdan so‘ng Hindistonda Boburiylar saltanatiga asos solgan?',opts:['Panipat jangi','Qandahor jangi','Chaldiron jangi','Anqara jangi'],correct:0}
+];
+
+const lessonEditor = document.getElementById('lessonEditor');
+const lessonForm = document.getElementById('lessonEditorForm');
+const lessonTopic = document.getElementById('lessonTopic');
+const lessonQuality = document.getElementById('lessonQuality');
+const streamTimer = document.getElementById('streamTimer');
+const editLessonButton = document.getElementById('editLessonButton');
+const editVoiceLinkButton = document.getElementById('editVoiceLinkButton');
+const voiceLinkEditor = document.getElementById('voiceLinkEditor');
+const voiceLinkInput = document.getElementById('voiceLinkInput');
+const voiceLinkError = document.getElementById('voiceLinkError');
+const lessonDurationPattern = /^[0-9]{2}:[0-5][0-9]:[0-5][0-9]$/;
+let lessonDurationOverride = null;
+let streamTimerInterval;
+
+function applyRolePermissions(){
+    const badge=document.getElementById('adminBadge');
+    badge.classList.toggle('hidden',!isTeacher);
+    badge.classList.toggle('inline-flex',isTeacher);
+    editLessonButton.hidden=!isTeacher;
+    editVoiceLinkButton.hidden=!isTeacher;
+    document.getElementById('teacherQuickBar').classList.toggle('hidden',!isTeacher);
+    document.getElementById('chatQuizBtn').classList.toggle('hidden',!isTeacher);
+    document.getElementById('chatStatsBtn').classList.toggle('hidden',!isTeacher);
+    document.getElementById('reactionOrStatsIcon').setAttribute('data-lucide',isTeacher?'bar-chart-3':'smile-plus');
+    document.getElementById('reactionOrStatsText').textContent=isTeacher?'Statistika':'Reaksiya';
+}
+
+function applyLessonState(row){
+    if(!row)return;
+    if(row.topic)lessonTopic.textContent=row.topic;
+    if(row.quality)lessonQuality.textContent=row.quality;
+    voiceLink=parseVoiceLink(row.voice_link||'');
+}
+
+function parseVoiceLink(value){
+    if(!/^https:\/\/t\.me\//i.test(value))return '';
+    try{
+        const url=new URL(value);
+        return url.origin==='https://t.me'&&url.pathname!=='/'?url.href:'';
+    }catch{
+        return '';
+    }
+}
+
+function clearVoiceLinkError(){
+    voiceLinkError.textContent='';
+    voiceLinkInput.removeAttribute('aria-invalid');
+}
+
+editLessonButton.addEventListener('click',()=>{
+    if(!isTeacher)return;
+    const {topic,duration,quality,announce}=lessonForm.elements;
+    topic.value=lessonTopic.textContent;
+    duration.defaultValue=streamTimer.textContent;
+    duration.value=duration.defaultValue;
+    quality.value=lessonQuality.textContent;
+    announce.checked=false;
+    lessonEditor.showModal();
+});
+document.getElementById('closeLessonEditor').addEventListener('click',()=>lessonEditor.close());
+document.getElementById('cancelLessonEdit').addEventListener('click',()=>lessonEditor.close());
+lessonEditor.addEventListener('click',e=>{if(e.target===lessonEditor)lessonEditor.close();});
+lessonForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!isTeacher)return;
+    const {topic,duration,quality,announce}=lessonForm.elements;
+    const nextTopic=topic.value.trim();
+    const nextQuality=quality.value.trim();
+    if(duration.value!==duration.defaultValue&&lessonDurationPattern.test(duration.value)){
+        lessonDurationOverride=duration.value;
+        clearInterval(streamTimerInterval);
+        streamTimer.textContent=duration.value;
+    }
+    const {error}=await sb.from('lesson_state').upsert({
+        id:'live',
+        topic:nextTopic,
+        quality:nextQuality,
+        voice_link:voiceLink,
+        updated_at:new Date().toISOString()
+    });
+    if(error){showToast('Saqlashda xatolik: '+error.message,'red');return;}
+    applyLessonState({topic:nextTopic,quality:nextQuality,voice_link:voiceLink});
+    if(announce.checked){
+        await insertSystemMessage(`Mavzu yangilandi: ${nextTopic}`);
+    }
+    lessonEditor.close();
+    showToast('Dars mavzusi yangilandi');
+});
+
+document.getElementById('joinVoiceButton').addEventListener('click',()=>{
+    if(!voiceLink){showToast('Ustoz hali ovozli efir havolasini ulamagan','red');return;}
+    if(typeof tgWebApp?.openTelegramLink==='function')tgWebApp.openTelegramLink(voiceLink);
+    else window.open(voiceLink,'_blank','noopener,noreferrer');
+});
+editVoiceLinkButton.addEventListener('click',()=>{
+    if(!isTeacher)return;
+    voiceLinkInput.value=voiceLink;
+    clearVoiceLinkError();
+    voiceLinkEditor.showModal();
+});
+document.getElementById('cancelVoiceLinkEdit').addEventListener('click',()=>voiceLinkEditor.close());
+voiceLinkEditor.addEventListener('click',e=>{if(e.target===voiceLinkEditor)voiceLinkEditor.close();});
+voiceLinkInput.addEventListener('input',clearVoiceLinkError);
+document.getElementById('voiceLinkForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!isTeacher)return;
+    const link=parseVoiceLink(voiceLinkInput.value.trim());
+    if(!link){
+        voiceLinkInput.setAttribute('aria-invalid','true');
+        voiceLinkError.textContent='https://t.me/... shaklidagi Telegram havolasini kiriting.';
+        voiceLinkInput.focus();
+        return;
+    }
+    const {error}=await sb.from('lesson_state').upsert({
+        id:'live',
+        topic:lessonTopic.textContent,
+        quality:lessonQuality.textContent,
+        voice_link:link,
+        updated_at:new Date().toISOString()
+    });
+    if(error){voiceLinkError.textContent='Saqlashda xatolik: '+error.message;return;}
+    voiceLink=link;
+    await insertSystemMessage('Jonli ovozli efir havolasi yangilandi');
+    voiceLinkEditor.close();
+    showToast('Efir havolasi saqlandi');
+});
+
+async function upsertSelfParticipant(joined=true){
+    if(!joined){
+        await sb.from('participants').delete().eq('user_id',currentUserId);
+        return;
+    }
+    await sb.from('participants').upsert({
+        user_id:currentUserId,
+        name:currentUserName,
+        role:isTeacher?'teacher':'student',
+        initials:getInitials(currentUserName),
+        color:isTeacher?'from-gold-400 to-amber-600':'from-gold-500 to-yellow-600',
+        hand_raised:isHandRaised,
+        muted:!isTeacher,
+        speaking:isTeacher,
+        last_seen:new Date().toISOString()
+    });
+}
+
+async function loadInitialData(){
+    const [lessonRes,partRes,msgRes,voteRes]=await Promise.all([
+        sb.from('lesson_state').select('*').eq('id','live').maybeSingle(),
+        sb.from('participants').select('*').order('last_seen',{ascending:false}),
+        sb.from('messages').select('*').order('created_at',{ascending:true}).limit(100),
+        sb.from('quiz_votes').select('*')
+    ]);
+    if(lessonRes.data)applyLessonState(lessonRes.data);
+    if(partRes.data)syncParticipants(partRes.data);
+    if(msgRes.data)messages=msgRes.data;
+    if(voteRes.data)syncVotes(voteRes.data);
+    recomputeAnalytics();
+    renderChat();
+    renderParticipants();
+    renderAnalytics();
+    lucide.createIcons();
+}
+
+function syncParticipants(rows){
+    participants=rows.map(r=>({
+        id:String(r.user_id),
+        user_id:Number(r.user_id),
+        name:r.name,
+        role:r.role||'student',
+        initials:r.initials||getInitials(r.name),
+        color:r.color||'from-gold-500 to-yellow-600',
+        speaking:Boolean(r.speaking),
+        muted:Boolean(r.muted),
+        handRaised:Boolean(r.hand_raised)
+    }));
+    viewerCount=participants.length;
+    const me=participants.find(p=>p.user_id===currentUserId);
+    isHandRaised=Boolean(me?.handRaised);
+    document.getElementById('handBtn').classList.toggle('bg-amber-500/20',isHandRaised);
+    document.getElementById('handBtn').classList.toggle('border-amber-400',isHandRaised);
+    document.getElementById('handBtn').classList.toggle('text-amber-300',isHandRaised);
+    document.getElementById('selfHandBadge').classList.toggle('hidden',!isHandRaised);
+    raisedHands=participants.filter(p=>p.handRaised&&p.role!=='teacher').map(p=>({id:p.user_id,name:p.name,time:'Online'}));
+    updateCounts();
+}
+
+function syncVotes(rows){
+    votesByMessage={};
+    for(const v of rows){
+        if(!votesByMessage[v.message_id])votesByMessage[v.message_id]=[];
+        votesByMessage[v.message_id].push(v);
+    }
+}
+
+function recomputeAnalytics(){
+    const scoreMap={};
+    for(const msgId of Object.keys(votesByMessage)){
+        for(const v of votesByMessage[msgId]){
+            if(!scoreMap[v.user_id])scoreMap[v.user_id]={name:v.user_name,score:0};
+            if(v.is_correct)scoreMap[v.user_id].score+=10;
+        }
+    }
+    leaderboard=Object.values(scoreMap).sort((a,b)=>b.score-a.score).slice(0,10);
+}
+
+function subscribeRealtime(){
+    if(realtimeChannel)sb.removeChannel(realtimeChannel);
+    realtimeChannel=sb.channel('tarix-akademiyasi-live')
+        .on('postgres_changes',{event:'*',schema:'public',table:'lesson_state'},payload=>{
+            if(payload.new)applyLessonState(payload.new);
+        })
+        .on('postgres_changes',{event:'*',schema:'public',table:'participants'},async()=>{
+            const {data}=await sb.from('participants').select('*').order('last_seen',{ascending:false});
+            if(data){syncParticipants(data);renderParticipants();renderAnalytics();}
+        })
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},payload=>{
+            const m=payload.new;
+            if(!m)return;
+            if(messages.some(x=>x.id===m.id))return;
+            messages.push(m);
+            renderChat();
+            renderAnalytics();
+            if(!isChatOpen&&m.sender_id!==currentUserId){
+                unreadCount++;
+                updateChatBadge();
+            }
+        })
+        .on('postgres_changes',{event:'*',schema:'public',table:'quiz_votes'},async()=>{
+            const {data}=await sb.from('quiz_votes').select('*');
+            if(data){syncVotes(data);recomputeAnalytics();renderChat();renderAnalytics();}
+        })
+        .on('broadcast',{event:'reaction'},payload=>{
+            const {emoji,target,senderName}=payload.payload||{};
+            if(!emoji)return;
+            spawnFloatingEmoji(emoji,target==='chat'?'chatReactionsZone':'streamReactionsZone');
+            if(senderName)document.getElementById('lastActivityHint').textContent=`${senderName} ${emoji}`;
+        })
+        .subscribe();
+}
+
+async function insertSystemMessage(text){
+    await sb.from('messages').insert({
+        type:'system',
+        sender_id:currentUserId,
+        sender_name:currentUserName,
+        sender_role:isTeacher?'teacher':'student',
+        text
+    });
+}
+
+window.onload=async()=>{
+    tgWebApp?.ready?.();
+    tgWebApp?.expand?.();
+    applyRolePermissions();
+    startStreamTimer();
+    await upsertSelfParticipant(true);
+    await loadInitialData();
+    subscribeRealtime();
+    setInterval(()=>{if(isJoined)upsertSelfParticipant(true);},30000);
+};
+window.addEventListener('beforeunload',()=>{
+    if(!isTeacher&&isJoined){
+        navigator.sendBeacon?.(`${SUPABASE_URL}/rest/v1/participants?user_id=eq.${currentUserId}`);
+    }
+});
+
+async function toggleJoinLeave(){
+    isJoined=!isJoined;
+    const btn=document.getElementById('joinLeaveBtn'),icon=document.getElementById('joinLeaveIcon'),txt=document.getElementById('joinLeaveText'),overlay=document.getElementById('leftLessonOverlay');
+    if(isJoined){
+        overlay.classList.add('hidden');
+        btn.className='flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-red-600/20 border border-red-500/40 text-xs font-semibold text-red-300';
+        icon.setAttribute('data-lucide','log-out');
+        txt.textContent='Chiqish';
+        await upsertSelfParticipant(true);
+        await insertSystemMessage(`${currentUserName} darsga qo'shildi`);
+        showToast("Siz darsga qo'shildingiz");
+    }else{
+        overlay.classList.remove('hidden');
+        btn.className='flex items-center gap-1 px-2.5 py-1.5 rounded-xl gold-gradient text-academy-900 text-xs font-bold';
+        icon.setAttribute('data-lucide','log-in');
+        txt.textContent='Kirish';
+        await insertSystemMessage(`${currentUserName} darsdan chiqdi`);
+        await upsertSelfParticipant(false);
+        showToast('Siz darsdan chiqdingiz','red');
+    }
+    lucide.createIcons();
+}
+
+function updateCounts(){['viewerCount','chatMemberCount','drawerParticipantCount'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=viewerCount;});}
+function showToast(msg,color='emerald'){const t=document.getElementById('statusToast'),d=document.getElementById('toastDot');document.getElementById('toastText').textContent=msg;d.className=`w-2 h-2 rounded-full ${color==='red'?'bg-red-500':'bg-emerald-400'}`;t.classList.remove('opacity-0','-translate-y-2');t.classList.add('opacity-100','translate-y-0');setTimeout(()=>{t.classList.add('opacity-0','-translate-y-2');t.classList.remove('opacity-100','translate-y-0');},2600);}
+function closeAllDrawers(){closeChatDrawer();closeAnalyticsDrawer();closeParticipantsDrawer();}
+function handleReactionOrStats(){isTeacher?openAnalyticsDrawer():toggleReactionsPopup('main');}
+function openParticipantsDrawer(){updateCounts();renderParticipants();document.getElementById('participantsDrawer').classList.replace('drawer-closed','drawer-open');}
+function closeParticipantsDrawer(){document.getElementById('participantsDrawer').classList.replace('drawer-open','drawer-closed');}
+function setParticipantFilter(f){participantFilter=f;['all','hand','speaking'].forEach(x=>{const e=document.getElementById('filter'+x[0].toUpperCase()+x.slice(1));e.className=x===f?'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/40 shrink-0':'px-2.5 py-1 rounded-lg text-[11px] bg-academy-800 text-slate-300 border border-slate-700 shrink-0';});renderParticipants();}
+async function toggleMuteParticipant(userId){if(!isTeacher)return;const p=participants.find(x=>x.user_id===userId);if(!p)return;const nextMuted=!p.muted;await sb.from('participants').update({muted:nextMuted,speaking:nextMuted?false:p.speaking}).eq('user_id',userId);showToast(`${p.name}: mikrofon ${nextMuted?"o'chirildi":"yoqildi"}`,nextMuted?'red':'emerald');}
+async function lowerParticipantHand(userId){if(!isTeacher)return;const p=participants.find(x=>x.user_id===userId);if(!p)return;await sb.from('participants').update({hand_raised:false}).eq('user_id',userId);}
+async function removeParticipant(userId){if(!isTeacher)return;const p=participants.find(x=>x.user_id===userId);if(!p)return;await sb.from('participants').delete().eq('user_id',userId);await insertSystemMessage(`${p.name} darsdan chiqarildi`);showToast(`${p.name} darsdan chiqarildi`,'red');}
+
+function renderParticipants(){
+    const box=document.getElementById('participantsList');
+    if(!box)return;
+    const q=(document.getElementById('participantSearch')?.value||'').toLowerCase();
+    let list=participants.filter(p=>p.name.toLowerCase().includes(q)&&(participantFilter==='all'||(participantFilter==='hand'&&p.handRaised)||(participantFilter==='speaking'&&p.speaking)));
+    list.sort((a,b)=>a.role==='teacher'?-1:b.role==='teacher'?1:Number(b.handRaised)-Number(a.handRaised));
+    if(!list.length){box.innerHTML='<p class="text-xs text-slate-400 text-center py-6">Qatnashchi topilmadi</p>';return;}
+    box.innerHTML=list.map(p=>{
+        const t=p.role==='teacher';
+        return `<div class="glass px-3 py-2.5 rounded-2xl flex items-center justify-between gap-2 ${t?'border-gold-500/45 bg-gold-500/10':'border-slate-700/60'}"><div class="flex items-center gap-2.5 min-w-0"><div class="w-9 h-9 rounded-full bg-gradient-to-br ${p.color} flex items-center justify-center text-xs font-bold text-white">${p.initials}</div><div class="min-w-0"><div class="flex items-center gap-1.5"><span class="text-xs font-bold ${t?'gold-text':'text-white'} truncate">${escapeHTML(p.name)}</span>${t?'<span class="text-[9px] px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-300">👑 Ustoz</span>':''}</div><div class="text-[10px] mt-0.5">${p.speaking?'<span class="text-emerald-400">🎙 Gapirmoqda</span>':p.muted?'<span class="text-slate-400">🔇 O‘chiq</span>':'<span class="text-emerald-400/80">Online</span>'} ${p.handRaised?'<span class="text-amber-400 font-semibold">✋ Qo‘l ko‘targan</span>':''}</div></div></div>${isTeacher&&!t?`<div class="flex items-center gap-1 shrink-0">${p.handRaised?`<button onclick="lowerParticipantHand(${p.user_id})" class="p-1.5 rounded-lg bg-amber-500/20 text-amber-300">✋</button>`:''}<button onclick="toggleMuteParticipant(${p.user_id})" class="p-1.5 rounded-lg bg-academy-800 border border-slate-700 ${p.muted?'text-red-400':'text-emerald-400'}"><i data-lucide="${p.muted?'mic-off':'mic'}" class="w-3.5 h-3.5"></i></button><button onclick="removeParticipant(${p.user_id})" class="p-1.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-400"><i data-lucide="user-x" class="w-3.5 h-3.5"></i></button></div>`:''}</div>`;
+    }).join('');
+    lucide.createIcons();
+}
+
+async function toggleHand(){
+    isHandRaised=!isHandRaised;
+    document.getElementById('handBtn').classList.toggle('bg-amber-500/20',isHandRaised);
+    document.getElementById('handBtn').classList.toggle('border-amber-400',isHandRaised);
+    document.getElementById('handBtn').classList.toggle('text-amber-300',isHandRaised);
+    document.getElementById('selfHandBadge').classList.toggle('hidden',!isHandRaised);
+    await sb.from('participants').update({hand_raised:isHandRaised,last_seen:new Date().toISOString()}).eq('user_id',currentUserId);
+}
+
+function toggleReactionsPopup(target){document.getElementById(target==='main'?'mainReactionsPopup':'chatReactionsPopup').classList.toggle('hidden');}
+async function sendReaction(emoji,target){
+    spawnFloatingEmoji(emoji,target==='main'?'streamReactionsZone':'chatReactionsZone');
+    document.getElementById('lastActivityHint').textContent=`${currentUserName} ${emoji}`;
+    document.getElementById('mainReactionsPopup').classList.add('hidden');
+    document.getElementById('chatReactionsPopup').classList.add('hidden');
+    await realtimeChannel?.send({type:'broadcast',event:'reaction',payload:{emoji,target,senderName:currentUserName}});
+}
+function spawnFloatingEmoji(emoji,id){const z=document.getElementById(id);if(!z)return;const e=document.createElement('div');e.className='floating-emoji';e.textContent=emoji;e.style.right=Math.floor(Math.random()*55)+'px';z.appendChild(e);setTimeout(()=>e.remove(),2600);}
+
+function openChatDrawer(){isChatOpen=true;unreadCount=0;updateChatBadge();document.getElementById('chatDrawer').classList.replace('drawer-closed','drawer-open');}
+function closeChatDrawer(){isChatOpen=false;document.getElementById('chatDrawer').classList.replace('drawer-open','drawer-closed');document.getElementById('chatReactionsPopup').classList.add('hidden');}
+function updateChatBadge(){const b=document.getElementById('chatBadge');b.textContent=unreadCount;b.classList.toggle('hidden',unreadCount===0);}
+
+async function sendChatMessage(){
+    const i=document.getElementById('chatInput'),v=i.value.trim();
+    if(!v)return;
+    i.value='';
+    const {error}=await sb.from('messages').insert({
+        type:'text',
+        sender_id:currentUserId,
+        sender_name:currentUserName,
+        sender_role:isTeacher?'teacher':'student',
+        text:v
+    });
+    if(error)showToast('Xabar yuborilmadi: '+error.message,'red');
+}
+
+function formatTime(iso){
+    if(!iso)return '';
+    const d=new Date(iso);
+    return Number.isNaN(d.getTime())?'':d.toTimeString().slice(0,5);
+}
+
+function renderChat(){
+    const c=document.getElementById('chatMessages');
+    if(!c)return;
+    c.innerHTML='';
+    const letters=['A','B','C','D'];
+    messages.forEach(m=>{
+        const tm=formatTime(m.created_at);
+        if(m.type==='system'){
+            const d=document.createElement('div');
+            d.className='flex justify-center my-1';
+            d.innerHTML=`<span class="px-3 py-1 rounded-full bg-academy-800/80 border border-slate-700/60 text-[10px] text-slate-300">${escapeHTML(m.text||'')} • ${tm}</span>`;
+            c.appendChild(d);
+        }else if(m.type==='text'){
+            const mine=Number(m.sender_id)===currentUserId,t=m.sender_role==='teacher',d=document.createElement('div');
+            d.className=`flex flex-col ${mine?'items-end':'items-start'}`;
+            d.innerHTML=`<div class="max-w-[85%] rounded-2xl px-3.5 py-2 ${t?'bg-gold-500/15 border border-gold-500/35':'bg-academy-800 border border-slate-700/70'}"><div class="flex items-center gap-1.5 mb-0.5"><span class="text-[11px] font-bold ${t?'text-gold-400':'text-blue-300'}">${escapeHTML(m.sender_name||'')}</span>${t?'<span class="text-[9px] px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-300">Ustoz</span>':''}</div><p class="text-sm text-slate-100 leading-snug whitespace-pre-wrap break-words">${escapeHTML(m.text||'')}</p><p class="text-[10px] text-slate-400 text-right mt-1">${tm}</p></div>`;
+            c.appendChild(d);
+        }else if(m.type==='quiz'){
+            const opts=Array.isArray(m.quiz_options)?m.quiz_options:[];
+            const mVotes=votesByMessage[m.id]||[];
+            const counts=[0,0,0,0];
+            for(const v of mVotes){if(v.selected_index>=0&&v.selected_index<4)counts[v.selected_index]++;}
+            const myVote=mVotes.find(v=>Number(v.user_id)===currentUserId);
+            const total=mVotes.length;
+            const correctCount=mVotes.filter(v=>v.is_correct).length;
+            const pct=total?Math.round(correctCount/total*100):0;
+            const d=document.createElement('div');
+            d.className='w-full glass rounded-2xl p-3.5 border border-gold-500/40 shadow-lg';
+            d.innerHTML=`<div class="flex items-center justify-between mb-2"><span class="text-[10px] uppercase tracking-wider font-bold text-gold-400">📝 Jonli Quiz • ${escapeHTML(m.sender_name||'Ustoz')}</span><span class="text-[10px] text-slate-400">${tm}</span></div><p class="text-sm font-semibold text-white mb-2.5">${escapeHTML(m.quiz_question||'')}</p><div class="space-y-1.5">${opts.map((o,j)=>{const p=total?Math.round(counts[j]/total*100):0,sel=myVote?.selected_index===j,known=Boolean(myVote)||isTeacher;return `<button onclick="voteQuiz('${m.id}',${j})" ${myVote?'disabled':''} class="relative w-full text-left overflow-hidden rounded-xl border ${known&&j===m.quiz_correct?'border-emerald-500/70 bg-emerald-500/10':sel?'border-red-500/70 bg-red-500/10':'border-slate-700 bg-academy-800/80'} px-3 py-2 text-sm text-white"><div class="absolute inset-y-0 left-0 ${known&&j===m.quiz_correct?'bg-emerald-500/25':sel?'bg-red-500/25':'bg-slate-600/40'}" style="width:${known?p:0}%"></div><div class="relative z-10 flex items-center justify-between gap-2"><span><b class="text-gold-400">${letters[j]})</b> ${escapeHTML(o)}</span>${known?`<span class="text-xs font-bold">${p}%</span>`:''}</div></button>`;}).join('')}</div><div class="mt-3 pt-2 border-t border-slate-700/60 flex items-center justify-between text-[11px] text-slate-300"><span>Ovozlar: <b class="text-white">${total} ta</b></span><span>To‘g‘ri javob: <b class="text-emerald-400">${pct}% (${correctCount} kishi)</b></span></div>`;
+            c.appendChild(d);
+        }
+    });
+    c.scrollTop=c.scrollHeight;
+}
+
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+
+async function voteQuiz(messageId,idx){
+    const q=messages.find(m=>m.id===messageId);
+    if(!q)return;
+    const existing=(votesByMessage[messageId]||[]).find(v=>Number(v.user_id)===currentUserId);
+    if(existing)return;
+    const isCorrect=idx===Number(q.quiz_correct);
+    const {error}=await sb.from('quiz_votes').insert({
+        message_id:messageId,
+        user_id:currentUserId,
+        user_name:currentUserName,
+        selected_index:idx,
+        is_correct:isCorrect
+    });
+    if(error){showToast('Ovoz berishda xatolik','red');return;}
+    if(isCorrect)spawnFloatingEmoji('🎉','chatReactionsZone');
+}
+
+function openQuizCreator(){if(!isTeacher){showToast('Quiz yaratish faqat ustoz uchun','red');return;}document.getElementById('quizCreatorModal').classList.remove('hidden');}
+function closeQuizCreator(){document.getElementById('quizCreatorModal').classList.add('hidden');}
+function fillQuizTemplate(i){const t=quizTemplates[i];document.getElementById('qText').value=t.q;['A','B','C','D'].forEach((x,j)=>document.getElementById('qOpt'+x).value=t.opts[j]);document.getElementById('qCorrect').value=t.correct;}
+
+async function broadcastQuiz(){
+    if(!isTeacher){showToast('Quiz yaratish uchun ustoz rejimi kerak','red');return;}
+    const q=document.getElementById('qText').value.trim();
+    const opts=['A','B','C','D'].map(x=>document.getElementById('qOpt'+x).value.trim());
+    const correct=Number(document.getElementById('qCorrect').value);
+    if(!q||opts.some(x=>!x)){showToast('Savol va barcha variantlarni to‘ldiring','red');return;}
+    const {error}=await sb.from('messages').insert({
+        type:'quiz',
+        sender_id:currentUserId,
+        sender_name:'Jahongir Mahmudov',
+        sender_role:'teacher',
+        quiz_question:q,
+        quiz_options:opts,
+        quiz_correct:correct
+    });
+    if(error){showToast('Quiz yuborilmadi: '+error.message,'red');return;}
+    closeQuizCreator();
+    openChatDrawer();
+}
+
+function openAnalyticsDrawer(){if(!isTeacher)return;renderAnalytics();document.getElementById('analyticsDrawer').classList.replace('drawer-closed','drawer-open');}
+function closeAnalyticsDrawer(){document.getElementById('analyticsDrawer').classList.replace('drawer-open','drawer-closed');}
+async function dismissHand(userId){if(!isTeacher)return;await sb.from('participants').update({hand_raised:false}).eq('user_id',userId);}
+
+function renderAnalytics(){
+    document.getElementById('topHandCount').textContent=raisedHands.length;
+    document.getElementById('statHandCount').textContent=raisedHands.length;
+    document.getElementById('raisedHandsList').innerHTML=raisedHands.length
+        ?raisedHands.map(h=>`<div class="glass px-3 py-2 rounded-xl flex items-center justify-between"><div><p class="text-xs font-semibold text-white">✋ ${escapeHTML(h.name)}</p><p class="text-[10px] text-slate-400">${h.time}</p></div><button onclick="dismissHand(${h.id})" class="text-[10px] px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Ruxsat berish</button></div>`).join('')
+        :'<p class="text-xs text-slate-400">Hozircha qo‘l ko‘targanlar yo‘q.</p>';
+
+    const qs=messages.filter(m=>m.type==='quiz');
+    const last=qs[qs.length-1];
+    const rc=document.getElementById('quizRespondentsList');
+    const letters=['A','B','C','D'];
+    if(last){
+        const mVotes=votesByMessage[last.id]||[];
+        const total=mVotes.length;
+        const correct=mVotes.filter(v=>v.is_correct).length;
+        document.getElementById('statTotalVotes').textContent=total;
+        document.getElementById('statAccuracy').textContent=(total?Math.round(correct/total*100):0)+'%';
+        rc.innerHTML=mVotes.length
+            ?mVotes.slice().reverse().map(r=>`<div class="glass px-3 py-2 rounded-xl flex items-center justify-between text-xs"><span class="text-white">${escapeHTML(r.user_name)}</span><span class="${r.is_correct?'text-emerald-400':'text-red-400'} font-semibold">${letters[r.selected_index]||''} • ${r.is_correct?'To‘g‘ri':'Noto‘g‘ri'}</span></div>`).join('')
+            :'<p class="text-xs text-slate-400">Hali hech kim javob bermadi.</p>';
+    }else{
+        document.getElementById('statTotalVotes').textContent='0';
+        document.getElementById('statAccuracy').textContent='0%';
+        rc.innerHTML='<p class="text-xs text-slate-400">Hali quiz tashlanmagan.</p>';
+    }
+    document.getElementById('leaderboardList').innerHTML=leaderboard.length
+        ?leaderboard.map((s,i)=>`<div class="glass px-3 py-2 rounded-xl flex items-center justify-between text-xs"><span class="text-slate-200"><b class="text-gold-400 mr-1.5">${i+1}.</b>${escapeHTML(s.name)}</span><span class="font-bold text-blue-300">${s.score} ball</span></div>`).join('')
+        :'<p class="text-xs text-slate-400">Hozircha reyting shakllanmagan.</p>';
+}
+
+function startStreamTimer(){
+    if(lessonDurationOverride!==null)return;
+    let seconds=0;
+    streamTimerInterval=setInterval(()=>{
+        seconds++;
+        streamTimer.textContent=[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60].map(part=>String(part).padStart(2,'0')).join(':');
+    },1000);
+}
 </script>
 </body>
 </html>
